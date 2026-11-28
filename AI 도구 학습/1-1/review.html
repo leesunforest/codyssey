@@ -6,7 +6,7 @@
 <title>1-1 평가 대조표</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#f9f6ec; --card:#ffffff; --ink:#22252d; --ink-2:#4b4e57; --ink-3:#8b8d93; --edge:#22252d; --shadow:#22252d;
@@ -28,7 +28,7 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}
 button{font:inherit;color:inherit}
-.display{font-family:"Black Han Sans","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:900;font-synthesis:none;letter-spacing:-.01em;line-height:1.18;margin:0}
+.display{font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:900;font-synthesis:none;letter-spacing:-.01em;line-height:1.18;margin:0}
 .display.xl{font-size:clamp(56px,9vw,112px)} .display.l{font-size:clamp(36px,5.4vw,64px)} .display.m{font-size:clamp(24px,2.9vw,36px);line-height:1.3} .display.s{font-size:26px}
 .hl{background:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 96%,transparent 96%);padding:0 .06em}
 .hl-mint{--hl:var(--mint)} .hl-salmon{--hl:var(--salmon)} .hl-sky{--hl:var(--sky)} .hl-sand{--hl:var(--sand)}
@@ -36,7 +36,7 @@ button{font:inherit;color:inherit}
 .sticker{display:inline-block;align-self:flex-start;font-weight:900;color:#22252d;border:3px solid var(--edge);border-radius:8px;padding:4px 16px;font-size:clamp(16px,1.8vw,22px);line-height:1.3;box-shadow:3px 3px 0 var(--shadow)}
 .sticker.small{font-size:15px;padding:2px 12px;border-width:2.5px;box-shadow:none}
 .sticker+.display{margin-top:16px}
-.tilt-l{transform:rotate(-2deg)} .tilt-r{transform:rotate(1.5deg)}
+.tilt-l,.tilt-r{transform:none}
 .lead{color:var(--ink-2);font-size:clamp(16px,1.7vw,21px);margin:14px 0 0}
 .note{color:var(--ink-3);font-size:14px;margin:18px 0 0}
 
@@ -59,21 +59,21 @@ button{font:inherit;color:inherit}
 .toc li{font-weight:900;font-size:clamp(17px,1.8vw,22px);line-height:1.9}
 .toc li span{font-variant-numeric:tabular-nums;margin-right:10px}
 .cover-art{display:flex;justify-content:flex-end}
-.paper{position:relative;width:min(100%,460px);background:var(--card);border:4px solid var(--edge);border-radius:22px;padding:34px 30px 40px;transform:rotate(-5deg);box-shadow:10px 10px 0 var(--shadow)}
+.paper{position:relative;width:min(100%,460px);margin-bottom:34px;background:var(--card);border:4px solid var(--edge);border-radius:22px;padding:34px 30px 40px;box-shadow:10px 10px 0 var(--shadow)}
 .paper-h{font-weight:900;font-size:20px;margin:0 0 14px;padding-bottom:12px;border-bottom:3px solid var(--edge)}
 .paper-row{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;align-items:center;margin:18px 0}
 .paper-row i{grid-column:2;height:12px;border-radius:6px;background:var(--muted)} .paper-row i.s{width:60%}
 .paper-row .chip{grid-row:span 2}
 .chip{display:inline-block;font-weight:900;color:#22252d;border:3px solid var(--edge);border-radius:8px;padding:8px 14px;font-size:16px}
-.stamp{position:absolute;right:-18px;top:62px;width:132px;height:132px;border:5px solid var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);transform:rotate(-14deg);background:color-mix(in srgb,var(--card) 70%,transparent)}
-.stamp b{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:900;font-synthesis:none;font-size:32px;line-height:1} .stamp small{font-weight:900;font-size:16px}
+.stamp{position:absolute;right:22px;bottom:-34px;width:120px;height:120px;border:5px solid var(--red);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--red);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.stamp b{font-family:"Noto Sans KR",sans-serif;font-weight:900;font-synthesis:none;font-size:26px;line-height:1} .stamp small{font-weight:900;font-size:16px}
 
 /* doc rows */
 .doc-rows{display:flex;flex-direction:column;gap:14px;margin-top:clamp(18px,3.5vh,36px)}
 .doc-row,.sum-row{display:grid;grid-template-columns:minmax(110px,22%) 1fr auto;align-items:stretch;text-align:left;background:var(--card);border:3px solid var(--edge);border-radius:14px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;padding:0;cursor:pointer}
 .sum-row{cursor:default}
 .doc-row:hover{transform:translate(-1px,-1px);box-shadow:7px 7px 0 var(--shadow)}
-.doc-tag{display:flex;align-items:center;justify-content:center;font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:900;font-synthesis:none;font-size:clamp(18px,2vw,26px);color:#22252d;border-right:3px solid var(--edge);padding:14px 10px;text-align:center}
+.doc-tag{display:flex;align-items:center;justify-content:center;font-family:"Noto Sans KR",sans-serif;font-weight:900;font-synthesis:none;font-size:clamp(18px,2vw,26px);color:#22252d;border-right:3px solid var(--edge);padding:14px 10px;text-align:center}
 .doc-body{display:flex;flex-direction:column;justify-content:center;padding:12px 22px}
 .doc-body b{font-weight:900;font-size:clamp(17px,1.8vw,22px)} .doc-body small{color:var(--ink-3);font-size:14px}
 .arrow{align-self:center;padding:0 22px;color:var(--ink-3);font-weight:700;font-size:14px;white-space:nowrap}
@@ -105,14 +105,17 @@ button{font:inherit;color:inherit}
 .q-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .q-short{font-weight:900;color:var(--ink-3);font-size:clamp(15px,1.5vw,19px)}
 .q-head+.display{margin-top:16px;max-width:30em}
-.q-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(18px,2.6vw,34px);margin-top:clamp(18px,3vh,30px);align-items:start}
-.must{background:var(--yellow);color:#22252d;border:3px solid var(--edge);border-radius:16px;padding:22px 24px;transform:rotate(-.8deg);box-shadow:6px 6px 0 var(--shadow)}
-.must-h{font-family:"Black Han Sans","Noto Sans KR",sans-serif;font-weight:900;font-synthesis:none;font-size:26px;margin:0 0 8px}
+.q-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,2.6vw,34px);margin-top:clamp(18px,3vh,30px);align-items:start}
+.must{background:var(--yellow);color:#22252d;border:3px solid var(--edge);border-radius:16px;padding:22px 28px;box-shadow:6px 6px 0 var(--shadow)}
+.must-h{font-family:"Noto Sans KR",sans-serif;font-weight:900;font-synthesis:none;font-size:26px;margin:0 0 8px}
 .must-b p{margin:0;font-weight:700;font-size:clamp(16px,1.55vw,19px);line-height:1.65}
 .must-b code{background:rgba(255,255,255,.55);border-radius:4px;padding:0 5px;font-size:.9em}
-.must .cbox{margin-top:18px} .must .cbox .box{background:#fff;border-color:#22252d} .must .cbox .ct{font-size:19px;color:#22252d}
+.must{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;align-items:center}
+.must-h{grid-column:1/-1}
+.must .cbox{margin-top:0} .must .cbox .box{background:#fff;border-color:#22252d} .must .cbox .ct{font-size:19px;color:#22252d}
 .must .cbox input:checked~.ct{color:#22252d}
-.ev-card{background:var(--card);border:3px solid var(--edge);border-radius:16px;box-shadow:8px 8px 0 var(--shadow);display:flex;flex-direction:column;min-height:0;max-height:calc(100dvh - 330px);min-height:320px;overflow:hidden}
+.ev-card{background:var(--card);border:3px solid var(--edge);border-radius:16px;box-shadow:8px 8px 0 var(--shadow);display:flex;flex-direction:column;overflow:hidden}
+.ev-scroll{max-height:min(68vh,760px)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 14px 0;border-bottom:3px solid var(--edge)}
 .tab{border:2.5px solid var(--edge);border-bottom:0;border-radius:9px 9px 0 0;background:var(--muted);padding:5px 13px;font-weight:700;font-size:14px;cursor:pointer;margin-bottom:-3px;color:var(--ink-2)}
 .tab[aria-selected="true"]{background:var(--card);color:var(--ink);padding-bottom:8px;border-bottom:3px solid var(--card)}
@@ -170,11 +173,11 @@ summary{cursor:pointer;font-weight:700;color:var(--ink-2);font-size:14px}
 @media (max-width:860px){
   #cover .s-body{grid-template-columns:1fr}
   .cover-art{justify-content:center;margin-top:10px}
-  .paper{width:min(100%,360px);transform:rotate(-3deg)}
-  .stamp{width:104px;height:104px;right:-6px} .stamp b{font-size:25px}
+  .paper{width:min(100%,360px)}
+  .stamp{width:96px;height:96px;right:14px;bottom:-28px} .stamp b{font-size:21px}
   .q-grid{grid-template-columns:minmax(0,1fr)}
-  .must{transform:none}
-  .ev-card{max-height:none;min-height:0}
+  .must{grid-template-columns:1fr}
+  .must .cbox{margin-top:10px}
   .doc-row,.sum-row{grid-template-columns:96px 1fr}
   .arrow{display:none}
   .sum-row .badge{grid-column:1/-1;justify-self:start;margin:0 0 10px 12px}
