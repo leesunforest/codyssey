@@ -70,6 +70,8 @@
 ```
 
 > 실제로 넣을 때는 `(아래 'Few-shot 예시 1~3'을 그대로 붙인다)` 줄을 지우고 5장의 예시 1~3을 붙여 넣습니다.
+> 예시까지 합친 전문: [prompts/system-prompt-v1.txt](../prompts/system-prompt-v1.txt) (Claude 프로젝트 지침에 그대로 붙여 넣기)
+> Zero-shot·Few-shot에 똑같이 보낸 메시지: [prompts/user-message-memo-A.txt](../prompts/user-message-memo-A.txt)
 
 ### 4-2. 유저 프롬프트
 
