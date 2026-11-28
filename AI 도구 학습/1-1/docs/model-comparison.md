@@ -11,7 +11,7 @@
 | 모델 | 서비스 | 버전 (화면에 보이는 이름) | 요금제 | 실행 시점 |
 |---|---|---|---|---|
 | A | Claude (claude.ai) | ✍️ | ✍️ 무료 / 유료 | ✍️ 2026-__-__ __:__ |
-| B | ChatGPT (chatgpt.com) | ✍️ | ✍️ | ✍️ |
+| B | ChatGPT (chatgpt.com) | GPT-5.6 Terra | ✍️ | ✍️ |
 | C | Gemini (gemini.google.com) | 자동 (모델 선택: 자동) | 무료 | ✍️ |
 
 - 무료 요금제로 쓸 수 있는 모델: ✍️ (최소 1개. 예: C Gemini — 무료 계정으로 실행)
