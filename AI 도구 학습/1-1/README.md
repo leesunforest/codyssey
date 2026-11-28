@@ -13,6 +13,8 @@
 4. [docs/unresolved.md](docs/unresolved.md) — 프롬프트를 고쳐도 해결하지 못한 과업과 막힌 이유
 5. [docs/interview-notes.md](docs/interview-notes.md) — (참고) 무료 모델, 정책 변경, 문맥 끊김, 작업 단위에 대한 생각 정리
 
+평가 대조표: [review.html](review.html) (평가 문항별로 근거 문서를 나란히 보는 페이지. 내려받아 브라우저로 열기)
+
 프롬프트 원문 파일: [prompts/](prompts/) (시스템 프롬프트 v1·v2 전문, 테스트 메시지)
 
 ## 진행 체크리스트
