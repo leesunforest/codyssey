@@ -63,7 +63,15 @@ button{font:inherit;color:inherit}
 .step-body:hover .card-h span,.step-body:focus-visible .card-h span{text-decoration:underline;text-underline-offset:4px}
 .step-body:focus-visible{outline:2px solid var(--title);outline-offset:-4px}
 .step-q{color:var(--body);font-size:17px;line-height:1.6}
-.card-verdict{display:flex;flex-direction:column}
+.card-step-row{display:grid;grid-template-columns:auto 48px minmax(0,1fr);align-items:center;gap:0 18px;padding:0 0 0 clamp(24px,2.4vw,40px)}
+.card-step-row:hover{border-color:var(--title)}
+.num{color:var(--title);font-weight:600;font-size:18px;font-variant-numeric:tabular-nums}
+.step-link{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr) auto;align-items:center;gap:8px 32px;text-align:left;border:0;background:none;padding:22px clamp(24px,2.4vw,40px) 22px 0;cursor:pointer;width:100%}
+.step-link:focus-visible{outline:2px solid var(--title);outline-offset:-4px}
+.step-link:hover .card-h span{text-decoration:underline;text-underline-offset:4px}
+.card-verdict-row{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) minmax(220px,300px);align-items:center;gap:12px 32px;padding:22px clamp(24px,2.4vw,40px);margin-top:8px;border-color:var(--line-2)}
+.card-verdict-row p{margin:0}
+.card-verdict-row .vbtns{margin:0;padding:0}
 .vbtns{display:flex;gap:10px;margin-top:auto;padding-top:20px}
 .vbtns button{flex:1;border:1px solid var(--title);background:var(--card);color:var(--title);font-weight:600;font-size:18px;padding:12px 0;border-radius:0;cursor:pointer}
 .vbtns button[aria-pressed="true"]{background:var(--title);color:#fff}
@@ -148,6 +156,12 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
   .card-row-3{grid-template-columns:minmax(200px,260px) minmax(0,1fr) auto}
   .card-row-3 .mono{grid-column:2}
 }
+@media (max-width:900px){
+  .step-link{grid-template-columns:minmax(0,1fr) auto}
+  .step-link .step-q{grid-column:1}
+  .step-link .go{grid-column:2;grid-row:1}
+  .card-verdict-row{grid-template-columns:1fr}
+}
 @media (max-width:760px){
   .card-row,.card-row-3{grid-template-columns:minmax(0,1fr) auto}
   .card-row>p,.card-row-3 .mono{grid-column:1}
@@ -156,6 +170,9 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
   .big-l{flex-direction:column;gap:20px}
 }
 @media (max-width:640px){
+  .card-step-row{grid-template-columns:auto 1fr;padding:18px 20px 0;row-gap:4px}
+  .step-link{grid-column:1/-1;padding:8px 0 20px}
+  .step-link .card-h{font-size:20px}
   body{font-size:17px}
   .grid-5,.grid-steps{gap:16px}
   .nav{left:16px;right:16px;justify-content:space-between}
@@ -205,29 +222,36 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 <div class="band"><p>항목 1 · 기능 동작 검증</p></div>
 <div class="s-in">
   <h2 class="title">기능 동작 검증<br>문항 7개를 차례로 확인합니다</h2>
-  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 오른쪽 위 칸에 확인 여부를 표시합니다.</p>
-  <div class="s-body"><div class="grid-steps"><div class="card card-step">
-  <div class="step-top"><b>1.1</b><label class="chk"><input type="checkbox" data-key="q1-1"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q1-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>과업 정의</span></span><span class="step-q">선택한 업무 과업 1개가 문서에 명확히 정의되어 있는가? (타겟 사용자와 입력과 출력 규격 포함)</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>1.2</b><label class="chk"><input type="checkbox" data-key="q1-2"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q1-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg><span>입력 템플릿</span></span><span class="step-q">입력 템플릿이 1개 이상 제시되어 있으며, 그대로 복사해 재사용 가능한가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>1.3</b><label class="chk"><input type="checkbox" data-key="q1-3"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q1-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg><span>모델 3종 비교</span></span><span class="step-q">3종 이상의 모델 비교 결과가 표 또는 그에 준하는 구조로 정리되어 있는가? (비교 기준 4개 이상과 점수와 근거 포함)</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>1.4</b><label class="chk"><input type="checkbox" data-key="q1-4"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q1-4"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Few-shot 예시</span></span><span class="step-q">Few-shot 예시가 최소 3개 존재하며, 그중 1개는 모호한 입력에서 되묻는 흐름을 포함하는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>1.5</b><label class="chk"><input type="checkbox" data-key="q1-5"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q1-5"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>환각 검증 질문</span></span><span class="step-q">환각 검증 질문 5개 이상과 Pass 또는 Fail 판정 결과가 제출물에 포함되어 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>1.6</b><label class="chk"><input type="checkbox" data-key="q1-6"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q1-6"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>10턴 대화와 조건 변경</span></span><span class="step-q">10턴 이상 대화 로그가 있으며, 중간 조건 변경이 반영된 결과가 확인 가능한가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>1.7</b><label class="chk"><input type="checkbox" data-key="q1-7"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q1-7"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>미해결 기록</span></span><span class="step-q">미해결 기록에 어려움을 겪었던 과업이 2건 이상 있고 건마다 시도한 프롬프트와 막힌 이유가 함께 있는가?</span></button>
-</div><div class="card card-verdict verdict" data-item="1"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 1 판정</span></div>
+  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 왼쪽 칸에 확인 여부를 표시합니다.</p>
+  <div class="s-body"><div class="rows"><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q1-1"><span class="box" aria-hidden="true"></span><span class="sr">1.1 확인함</span></label>
+  <b class="num">1.1</b>
+  <button type="button" class="step-link" data-goto="q1-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>과업 정의</span></span><span class="step-q">선택한 업무 과업 1개가 문서에 명확히 정의되어 있는가? (타겟 사용자와 입력과 출력 규격 포함)</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q1-2"><span class="box" aria-hidden="true"></span><span class="sr">1.2 확인함</span></label>
+  <b class="num">1.2</b>
+  <button type="button" class="step-link" data-goto="q1-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg><span>입력 템플릿</span></span><span class="step-q">입력 템플릿이 1개 이상 제시되어 있으며, 그대로 복사해 재사용 가능한가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q1-3"><span class="box" aria-hidden="true"></span><span class="sr">1.3 확인함</span></label>
+  <b class="num">1.3</b>
+  <button type="button" class="step-link" data-goto="q1-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg><span>모델 3종 비교</span></span><span class="step-q">3종 이상의 모델 비교 결과가 표 또는 그에 준하는 구조로 정리되어 있는가? (비교 기준 4개 이상과 점수와 근거 포함)</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q1-4"><span class="box" aria-hidden="true"></span><span class="sr">1.4 확인함</span></label>
+  <b class="num">1.4</b>
+  <button type="button" class="step-link" data-goto="q1-4"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Few-shot 예시</span></span><span class="step-q">Few-shot 예시가 최소 3개 존재하며, 그중 1개는 모호한 입력에서 되묻는 흐름을 포함하는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q1-5"><span class="box" aria-hidden="true"></span><span class="sr">1.5 확인함</span></label>
+  <b class="num">1.5</b>
+  <button type="button" class="step-link" data-goto="q1-5"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>환각 검증 질문</span></span><span class="step-q">환각 검증 질문 5개 이상과 Pass 또는 Fail 판정 결과가 제출물에 포함되어 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q1-6"><span class="box" aria-hidden="true"></span><span class="sr">1.6 확인함</span></label>
+  <b class="num">1.6</b>
+  <button type="button" class="step-link" data-goto="q1-6"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>10턴 대화와 조건 변경</span></span><span class="step-q">10턴 이상 대화 로그가 있으며, 중간 조건 변경이 반영된 결과가 확인 가능한가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q1-7"><span class="box" aria-hidden="true"></span><span class="sr">1.7 확인함</span></label>
+  <b class="num">1.7</b>
+  <button type="button" class="step-link" data-goto="q1-7"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>미해결 기록</span></span><span class="step-q">미해결 기록에 어려움을 겪었던 과업이 2건 이상 있고 건마다 시도한 프롬프트와 막힌 이유가 함께 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-verdict-row verdict" data-item="1"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 1 판정</span></div>
 <p>문항을 모두 확인한 뒤 판정합니다.</p><div class="vbtns"><button type="button" data-v="pass">PASS</button><button type="button" data-v="fail">FAIL</button></div></div></div></div>
 </div>
 </section>
@@ -724,17 +748,20 @@ AI:
 <div class="band"><p>항목 2 · 동작 구조 설계</p></div>
 <div class="s-in">
   <h2 class="title">동작 구조 설계<br>문항 3개를 차례로 확인합니다</h2>
-  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 오른쪽 위 칸에 확인 여부를 표시합니다.</p>
-  <div class="s-body"><div class="grid-steps"><div class="card card-step">
-  <div class="step-top"><b>2.1</b><label class="chk"><input type="checkbox" data-key="q2-1"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q2-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>프롬프트 세 가지 구분</span></span><span class="step-q">시스템 프롬프트, 유저 프롬프트, 입력 템플릿을 문서에서 어떻게 구분했고 각각을 나눈 이유가 무엇인지 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>2.2</b><label class="chk"><input type="checkbox" data-key="q2-2"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q2-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></svg><span>v1 → v2 개선</span></span><span class="step-q">프롬프트를 v1에서 v2로 개선하면서 무엇을 왜 고쳤는지 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>2.3</b><label class="chk"><input type="checkbox" data-key="q2-3"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q2-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m6 8-3 6h6zM18 8l-3 6h6z"/></svg><span>비교 기준과 점수 근거</span></span><span class="step-q">모델 비교에서 비교 기준과 모델별 점수를 무엇을 근거로 매겼는지 설명할 수 있는가?</span></button>
-</div><div class="card card-verdict verdict" data-item="2"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 2 판정</span></div>
+  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 왼쪽 칸에 확인 여부를 표시합니다.</p>
+  <div class="s-body"><div class="rows"><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q2-1"><span class="box" aria-hidden="true"></span><span class="sr">2.1 확인함</span></label>
+  <b class="num">2.1</b>
+  <button type="button" class="step-link" data-goto="q2-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>프롬프트 세 가지 구분</span></span><span class="step-q">시스템 프롬프트, 유저 프롬프트, 입력 템플릿을 문서에서 어떻게 구분했고 각각을 나눈 이유가 무엇인지 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q2-2"><span class="box" aria-hidden="true"></span><span class="sr">2.2 확인함</span></label>
+  <b class="num">2.2</b>
+  <button type="button" class="step-link" data-goto="q2-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></svg><span>v1 → v2 개선</span></span><span class="step-q">프롬프트를 v1에서 v2로 개선하면서 무엇을 왜 고쳤는지 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q2-3"><span class="box" aria-hidden="true"></span><span class="sr">2.3 확인함</span></label>
+  <b class="num">2.3</b>
+  <button type="button" class="step-link" data-goto="q2-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m6 8-3 6h6zM18 8l-3 6h6z"/></svg><span>비교 기준과 점수 근거</span></span><span class="step-q">모델 비교에서 비교 기준과 모델별 점수를 무엇을 근거로 매겼는지 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-verdict-row verdict" data-item="2"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 2 판정</span></div>
 <p>문항을 모두 확인한 뒤 판정합니다.</p><div class="vbtns"><button type="button" data-v="pass">PASS</button><button type="button" data-v="fail">FAIL</button></div></div></div></div>
 </div>
 </section>
@@ -938,23 +965,28 @@ AI:
 <div class="band"><p>항목 3 · 핵심 기술 원리 적용</p></div>
 <div class="s-in">
   <h2 class="title">핵심 기술 원리 적용<br>문항 5개를 차례로 확인합니다</h2>
-  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 오른쪽 위 칸에 확인 여부를 표시합니다.</p>
-  <div class="s-body"><div class="grid-steps"><div class="card card-step">
-  <div class="step-top"><b>3.1</b><label class="chk"><input type="checkbox" data-key="q3-1"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q3-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>환각의 정의</span></span><span class="step-q">환각을 사실 오류로 정의하고 창의적 생성과 구분한 이유를 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>3.2</b><label class="chk"><input type="checkbox" data-key="q3-2"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q3-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Pass·Fail 판정</span></span><span class="step-q">환각 검증에서 Pass 기준(A 와 B)과 Fail 기준을 어떻게 판정했는지 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>3.3</b><label class="chk"><input type="checkbox" data-key="q3-3"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q3-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>모델 선정 이유</span></span><span class="step-q">모델 선정 이유를 업무 과업 특성과 연결해 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>3.4</b><label class="chk"><input type="checkbox" data-key="q3-4"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q3-4"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>프롬프트 기법 선택</span></span><span class="step-q">Zero-shot, Few-shot, 단계적 추론 유도 가운데 어느 기법을 적용했고, 해당 과업에 그 기법을 선택한 이유를 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>3.5</b><label class="chk"><input type="checkbox" data-key="q3-5"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q3-5"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>페르소나 설계 이유</span></span><span class="step-q">페르소나의 역할과 말투와 금지 사항을 그렇게 정한 이유를 업무 문제와 연결해 설명할 수 있는가?</span></button>
-</div><div class="card card-verdict verdict" data-item="3"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 3 판정</span></div>
+  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 왼쪽 칸에 확인 여부를 표시합니다.</p>
+  <div class="s-body"><div class="rows"><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q3-1"><span class="box" aria-hidden="true"></span><span class="sr">3.1 확인함</span></label>
+  <b class="num">3.1</b>
+  <button type="button" class="step-link" data-goto="q3-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>환각의 정의</span></span><span class="step-q">환각을 사실 오류로 정의하고 창의적 생성과 구분한 이유를 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q3-2"><span class="box" aria-hidden="true"></span><span class="sr">3.2 확인함</span></label>
+  <b class="num">3.2</b>
+  <button type="button" class="step-link" data-goto="q3-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Pass·Fail 판정</span></span><span class="step-q">환각 검증에서 Pass 기준(A 와 B)과 Fail 기준을 어떻게 판정했는지 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q3-3"><span class="box" aria-hidden="true"></span><span class="sr">3.3 확인함</span></label>
+  <b class="num">3.3</b>
+  <button type="button" class="step-link" data-goto="q3-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>모델 선정 이유</span></span><span class="step-q">모델 선정 이유를 업무 과업 특성과 연결해 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q3-4"><span class="box" aria-hidden="true"></span><span class="sr">3.4 확인함</span></label>
+  <b class="num">3.4</b>
+  <button type="button" class="step-link" data-goto="q3-4"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>프롬프트 기법 선택</span></span><span class="step-q">Zero-shot, Few-shot, 단계적 추론 유도 가운데 어느 기법을 적용했고, 해당 과업에 그 기법을 선택한 이유를 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q3-5"><span class="box" aria-hidden="true"></span><span class="sr">3.5 확인함</span></label>
+  <b class="num">3.5</b>
+  <button type="button" class="step-link" data-goto="q3-5"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>페르소나 설계 이유</span></span><span class="step-q">페르소나의 역할과 말투와 금지 사항을 그렇게 정한 이유를 업무 문제와 연결해 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-verdict-row verdict" data-item="3"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 3 판정</span></div>
 <p>문항을 모두 확인한 뒤 판정합니다.</p><div class="vbtns"><button type="button" data-v="pass">PASS</button><button type="button" data-v="fail">FAIL</button></div></div></div></div>
 </div>
 </section>
@@ -1141,20 +1173,24 @@ AI:
 <div class="band"><p>항목 4 · 심층 인터뷰</p></div>
 <div class="s-in">
   <h2 class="title">심층 인터뷰<br>문항 4개를 차례로 확인합니다</h2>
-  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 오른쪽 위 칸에 확인 여부를 표시합니다.</p>
-  <div class="s-body"><div class="grid-steps"><div class="card card-step">
-  <div class="step-top"><b>4.1</b><label class="chk"><input type="checkbox" data-key="q4-1"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q4-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2-3-2s-3 .8-3 2c0 2.8 6 1.5 6 4.6 0 1.3-1.3 2.1-3 2.1s-3-.7-3-2"/></svg><span>무료 모델만 쓴다면</span></span><span class="step-q">비용 제약으로 무료 모델만 사용해야 한다면 품질을 유지하기 위해 프롬프트와 프로세스를 어떻게 바꿀지 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>4.2</b><label class="chk"><input type="checkbox" data-key="q4-2"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q4-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span>정책이 자주 바뀐다면</span></span><span class="step-q">업무 정책(규정이나 수치)이 자주 바뀐다면 환각을 줄이기 위한 운영 전략을 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>4.3</b><label class="chk"><input type="checkbox" data-key="q4-3"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q4-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span>문맥이 끊긴다면</span></span><span class="step-q">10턴 이상에서 문맥이 끊기는 문제가 생겼다면 이를 해결하기 위해 프롬프트 구조를 어떻게 개선할지 설명할 수 있는가?</span></button>
-</div><div class="card card-step">
-  <div class="step-top"><b>4.4</b><label class="chk"><input type="checkbox" data-key="q4-4"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q4-4"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h3M14 15.5h3"/></svg><span>작업 기록의 단위</span></span><span class="step-q">작업 기록에서 작업을 어떤 단위로 나눴는지와 그렇게 나눈 기준을 설명할 수 있는가?</span></button>
-</div><div class="card card-verdict verdict" data-item="4"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 4 판정</span></div>
+  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 왼쪽 칸에 확인 여부를 표시합니다.</p>
+  <div class="s-body"><div class="rows"><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q4-1"><span class="box" aria-hidden="true"></span><span class="sr">4.1 확인함</span></label>
+  <b class="num">4.1</b>
+  <button type="button" class="step-link" data-goto="q4-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2-3-2s-3 .8-3 2c0 2.8 6 1.5 6 4.6 0 1.3-1.3 2.1-3 2.1s-3-.7-3-2"/></svg><span>무료 모델만 쓴다면</span></span><span class="step-q">비용 제약으로 무료 모델만 사용해야 한다면 품질을 유지하기 위해 프롬프트와 프로세스를 어떻게 바꿀지 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q4-2"><span class="box" aria-hidden="true"></span><span class="sr">4.2 확인함</span></label>
+  <b class="num">4.2</b>
+  <button type="button" class="step-link" data-goto="q4-2"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span>정책이 자주 바뀐다면</span></span><span class="step-q">업무 정책(규정이나 수치)이 자주 바뀐다면 환각을 줄이기 위한 운영 전략을 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q4-3"><span class="box" aria-hidden="true"></span><span class="sr">4.3 확인함</span></label>
+  <b class="num">4.3</b>
+  <button type="button" class="step-link" data-goto="q4-3"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span>문맥이 끊긴다면</span></span><span class="step-q">10턴 이상에서 문맥이 끊기는 문제가 생겼다면 이를 해결하기 위해 프롬프트 구조를 어떻게 개선할지 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q4-4"><span class="box" aria-hidden="true"></span><span class="sr">4.4 확인함</span></label>
+  <b class="num">4.4</b>
+  <button type="button" class="step-link" data-goto="q4-4"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h3M14 15.5h3"/></svg><span>작업 기록의 단위</span></span><span class="step-q">작업 기록에서 작업을 어떤 단위로 나눴는지와 그렇게 나눈 기준을 설명할 수 있는가?</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-verdict-row verdict" data-item="4"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 4 판정</span></div>
 <p>문항을 모두 확인한 뒤 판정합니다.</p><div class="vbtns"><button type="button" data-v="pass">PASS</button><button type="button" data-v="fail">FAIL</button></div></div></div></div>
 </div>
 </section>
@@ -1269,11 +1305,12 @@ AI:
 <div class="band"><p>항목 5 · 보너스 문제 해결</p></div>
 <div class="s-in">
   <h2 class="title">보너스 문제 해결<br>문항 1개를 차례로 확인합니다</h2>
-  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 오른쪽 위 칸에 확인 여부를 표시합니다.</p>
-  <div class="s-body"><div class="grid-steps"><div class="card card-step">
-  <div class="step-top"><b>5.1</b><label class="chk"><input type="checkbox" data-key="q5-1"><span class="box" aria-hidden="true"></span><span class="sr">확인함</span></label></div>
-  <button type="button" class="step-body" data-goto="q5-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9"/></svg><span>보너스 과제</span></span><span class="step-q">보너스 과제 수행 여부</span></button>
-</div><div class="card card-verdict verdict" data-item="5"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 5 판정</span></div>
+  <p class="sub">카드를 누르면 해당 문항의 근거로 넘어갑니다. 왼쪽 칸에 확인 여부를 표시합니다.</p>
+  <div class="s-body"><div class="rows"><div class="card card-step-row">
+  <label class="chk"><input type="checkbox" data-key="q5-1"><span class="box" aria-hidden="true"></span><span class="sr">5.1 확인함</span></label>
+  <b class="num">5.1</b>
+  <button type="button" class="step-link" data-goto="q5-1"><span class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9"/></svg><span>보너스 과제</span></span><span class="step-q">보너스 과제 수행 여부</span><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+</div><div class="card card-verdict-row verdict" data-item="5"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>항목 5 판정</span></div>
 <p>문항을 모두 확인한 뒤 판정합니다.</p><div class="vbtns"><button type="button" data-v="pass">부여</button><button type="button" data-v="fail">미부여</button></div></div></div></div>
 </div>
 </section>
