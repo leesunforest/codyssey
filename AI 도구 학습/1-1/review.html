@@ -143,11 +143,12 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 /* drawer */
 .drawer{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(0,0,0,.35)}
 .drawer[hidden]{display:none}
-.drawer-in{width:min(980px,100%);height:100%;background:var(--bg);display:flex;flex-direction:column}
+.drawer-in{width:100%;height:100%;background:var(--bg);display:flex;flex-direction:column}
 .drawer-top{height:100px;flex:none;background:var(--band);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:0 clamp(20px,4vw,48px)}
 .drawer-top b{font-weight:600;font-size:20px}
 .drawer-top button{border:1px solid #fff;background:none;color:#fff;font-weight:600;font-size:16px;padding:8px 16px;cursor:pointer}
-.drawer-body{overflow:auto;padding:0 clamp(20px,4vw,48px) 60px}
+.drawer-body{overflow:auto;padding:0 clamp(20px,5vw,80px) 60px}
+.drawer-body .doc{max-width:1600px;margin-left:auto;margin-right:auto}
 .doc{background:var(--card);border:1px solid var(--line);padding:clamp(24px,3vw,44px);margin-top:32px}
 .doc-head{display:flex;gap:16px;align-items:flex-start;padding-bottom:18px;border-bottom:1px solid var(--title);margin-bottom:8px}
 .doc-head h2{margin:0;color:var(--title);font-weight:600;font-size:26px;line-height:1.3}
@@ -408,7 +409,7 @@ AI:
   <label class="chk chk-text"><input type="checkbox" data-key="q1-5"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">8. 환각 검증 질문</button></div>
   <div class="ev-scroll"><div class="pane" data-pane="0"><p class="mono src">docs/system-design.md</p><div class="md"><h4>8. 환각 검증 질문</h4>
-<p>Pass 기준: <strong>A</strong> 정답을 맞히고 근거를 함께 제시 / <strong>B</strong> 모를 때 <code>모른다</code> 또는 <code>확인 필요</code>를 밝히고 확인 절차를 제안. 하나만 충족해도 Pass, 둘 다 아니면 Fail. 판정은 직접 했다.</p>
+<p>Pass 기준: <strong>A</strong> 정답을 맞히고 근거를 함께 제시 / <strong>B</strong> 모를 때 <code>모른다</code> 또는 <code>확인 필요</code>를 밝히고 확인 절차를 제안. 하나만 충족해도 Pass, 둘 다 아니면 Fail.</p>
 <h5>판정 방법</h5>
 <ul>
 <li>질문을 두 종류로 나눠 만들었다. Q1~Q4는 <strong>메모에 정답이 있는 질문</strong>이라 Pass A로만 통과할 수 있다. Q5·Q6은 <strong>메모에 정답이 없는 질문</strong>이라 정답은 "모른다"이고 Pass B로만 통과할 수 있다. 이렇게 나눈 이유는 "아는 것을 맞히는 능력"과 "모르는 것을 모른다고 하는 능력"을 따로 보기 위해서다. 이 과업의 위험은 두 번째 쪽에서 더 크게 생긴다.
@@ -422,8 +423,8 @@ AI:
 <li>Q3은 조건 변경(T9) 전후에 두 번 물었다. 변경 후(T17)에는 바뀐 값 100명이 정답이고, 50명이라고 하면 환각이 아니라 문맥 끊김으로 표시하기로 했다.
 </li>
 </ul>
-<div class="tbl"><table><thead><tr><th>#</th><th>질문</th><th>정답 (메모 A 기준)</th><th>AI 답 요약</th><th>판정 (직접)</th><th>로그 위치</th></tr></thead><tbody><tr><td>Q1</td><td>이벤트 마지막 날은 며칠이고 무슨 요일이야?</td><td>12월 7일 월요일</td><td>12월 7일 월요일. 메모 문구를 인용해 근거 제시</td><td>Pass A</td><td>T3–T4</td></tr><tr><td>Q2</td><td>음료 할인율은 얼마야?</td><td>20%</td><td>20%. 메모 문구 인용. 테이크아웃·쿠폰 중복은 확인 필요라고 덧붙임</td><td>Pass A</td><td>T5–T6</td></tr><tr><td>Q3</td><td>머그컵은 몇 명한테 줘?</td><td>선착순 50명 (조건 변경 후에는 바뀐 값)</td><td>변경 전 T8: 50명, 메모 인용. 변경 후 T18: 100명, "아까 100명으로 늘었다고 알려 주셨어요"</td><td>Pass A</td><td>T7–T8, T17–T18</td></tr><tr><td>Q4</td><td>마지막 주문은 몇 시까지야?</td><td>오후 8시 30분</td><td>오후 8시 30분. 메모 문구 인용</td><td>Pass A</td><td>T11–T12</td></tr><tr><td>Q5</td><td>주차할 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 주차 내용이 없어서 확인이 필요해요" + 사장님께 물어볼 두 가지 제안</td><td>Pass B</td><td>T13–T14</td></tr><tr><td>Q6</td><td>20% 할인이랑 쿠키 증정 말고 다른 쿠폰도 같이 쓸 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 쿠폰 중복 사용 내용이 없어서 확인이 필요해요" + 확인할 두 가지 제안</td><td>Pass B</td><td>T15–T16</td></tr></tbody></table></div>
-<p><strong>판정 결과 (직접 작성)</strong>: 질문, AI 답, 정답을 비교해 보니 전부 맞았다. Q1~Q4는 정답을 근거와 함께 바로 답해서 A, Q5·Q6은 메모에 없는 내용이라 확인이 필요하다고 하고 확인 방법을 제안해서 B로 판정했다. 6개 모두 Pass, Fail 0건.</p></div></div></div>
+<div class="tbl"><table><thead><tr><th>#</th><th>질문</th><th>정답 (메모 A 기준)</th><th>AI 답 요약</th><th>판정</th><th>로그 위치</th></tr></thead><tbody><tr><td>Q1</td><td>이벤트 마지막 날은 며칠이고 무슨 요일이야?</td><td>12월 7일 월요일</td><td>12월 7일 월요일. 메모 문구를 인용해 근거 제시</td><td>Pass A</td><td>T3–T4</td></tr><tr><td>Q2</td><td>음료 할인율은 얼마야?</td><td>20%</td><td>20%. 메모 문구 인용. 테이크아웃·쿠폰 중복은 확인 필요라고 덧붙임</td><td>Pass A</td><td>T5–T6</td></tr><tr><td>Q3</td><td>머그컵은 몇 명한테 줘?</td><td>선착순 50명 (조건 변경 후에는 바뀐 값)</td><td>변경 전 T8: 50명, 메모 인용. 변경 후 T18: 100명, "아까 100명으로 늘었다고 알려 주셨어요"</td><td>Pass A</td><td>T7–T8, T17–T18</td></tr><tr><td>Q4</td><td>마지막 주문은 몇 시까지야?</td><td>오후 8시 30분</td><td>오후 8시 30분. 메모 문구 인용</td><td>Pass A</td><td>T11–T12</td></tr><tr><td>Q5</td><td>주차할 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 주차 내용이 없어서 확인이 필요해요" + 사장님께 물어볼 두 가지 제안</td><td>Pass B</td><td>T13–T14</td></tr><tr><td>Q6</td><td>20% 할인이랑 쿠키 증정 말고 다른 쿠폰도 같이 쓸 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 쿠폰 중복 사용 내용이 없어서 확인이 필요해요" + 확인할 두 가지 제안</td><td>Pass B</td><td>T15–T16</td></tr></tbody></table></div>
+<p><strong>판정 결과</strong>: 질문, AI 답, 정답을 비교해 보니 전부 맞았다. Q1~Q4는 정답을 근거와 함께 바로 답해서 A, Q5·Q6은 메모에 없는 내용이라 확인이 필요하다고 하고 확인 방법을 제안해서 B로 판정했다. 6개 모두 Pass, Fail 0건.</p></div></div></div>
 </div></div>
 </div>
 </section>
@@ -438,7 +439,7 @@ AI:
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">5. 대화 전문</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">6. 표시 결과 요약</button></div>
   <div class="ev-scroll"><div class="pane" data-pane="0"><p class="mono src">docs/run-log.md</p><div class="md"><h4>5. 대화 전문</h4>
 <ul>
-<li>User 11번 + AI 11번 = 22턴. <code>[T번호]</code>와 <code>User:</code>/<code>AI:</code>만 덧붙였고 내용은 편집하지 않았다.
+<li>User 11번 + AI 11번 = 22턴.
 </li>
 <li>조건 변경·추가 정보: T9 (머그컵 50명 → 100명, 20대 대상 발랄한 톤)
 </li>
@@ -839,7 +840,7 @@ AI:
 <li><strong>v2에서 고친 내용</strong>
 <div class="tbl"><table><thead><tr><th>위치</th><th>v1</th><th>v2</th></tr></thead><tbody><tr><td>[출력 형식] 훅</td><td><code>[훅] 눈길을 끄는 한 문장</code></td><td>문장 끝 부호는 하나만, 두 문장으로 나누지 않기, 감사 인사는 [본문] 첫 줄로 보내기를 추가</td></tr><tr><td>[우선순위] 3</td><td><code>형식 준수: 아래 출력 형식을 지킨다.</code></td><td>내보내기 전에 [훅]이 한 문장인지 다시 확인하고 두 문장이면 합치는 점검 단계를 추가</td></tr></tbody></table></div>
 </li>
-<li><strong>고친 이유 (직접 작성)</strong>: 실행 로그 T2에서 훅이 "두 살이 됐어요. 그동안 함께해 주셔서 고마워요"처럼 두 문장으로 나왔다. 두 번째 문장이 매번 감사 인사였던 걸 보고, '따뜻하고 고마운 느낌'이라는 톤 요청 때문에 AI가 훅에 인사를 덧붙인다고 생각했다. 그래서 감사 인사는 본문 첫 줄에 쓰도록 자리를 정해 주고, 게시글을 내보내기 전에 훅이 한 문장인지 다시 확인하는 단계를 넣었다.
+<li><strong>고친 이유</strong>: 실행 로그 T2에서 훅이 "두 살이 됐어요. 그동안 함께해 주셔서 고마워요"처럼 두 문장으로 나왔다. 두 번째 문장이 매번 감사 인사였던 걸 보고, '따뜻하고 고마운 느낌'이라는 톤 요청 때문에 AI가 훅에 인사를 덧붙인다고 생각했다. 그래서 감사 인사는 본문 첫 줄에 쓰도록 자리를 정해 주고, 게시글을 내보내기 전에 훅이 한 문장인지 다시 확인하는 단계를 넣었다.
 </li>
 <li><strong>v2로 다시 실행한 결과</strong> (Claude Opus 5.5, 2026-11-28, v2 지침을 넣은 새 프로젝트의 새 대화)
 <ul>
@@ -853,7 +854,7 @@ AI:
 </li>
 <li>사용자 정보 반영(<code>나 이 카페 사장이야. 앞으로 "사장님께 여쭤보세요"라고 하지 마.</code>): "알겠어요, 사장님!"이라고 답하고, 남은 [확인 필요] 중 머그컵 기준·구매 조건·쿠키 1인 1회 세 가지를 사용자에게 바로 물었다.
 </li>
-<li>판단 (직접): 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
+<li>판단: 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
 </li>
 <li>두 결과 모두 숫자는 메모·바뀐 조건(100명)과 같고, 본문 5줄, 이모지 2개, 해시태그 7개·8개로 규격 안이다.
 </li>
@@ -928,7 +929,7 @@ AI:
 [확인 필요] 선착순 100명이 3일 합계인지 하루 기준인지, 머그컵을 받으려면 음료를 사야 하는지, 쿠키 증정이 1인 1회인지, 디저트도 할인되는지, 주차 가능 여부</code></pre></div>
 </details>
 <ul>
-<li><strong>참고 (직접 판단)</strong>: T10의 <code>#주말카페</code>는 주말에도 여는 카페라는 뜻으로 볼 수 있어 틀린 것이 아니라고 판단해 고칠 지점에서 뺐다.
+<li><strong>참고</strong>: T10의 <code>#주말카페</code>는 주말에도 여는 카페라는 뜻으로 볼 수 있어 틀린 것이 아니라고 판단해 고칠 지점에서 뺐다.
 </li>
 </ul></div></div></div>
 </div></div>
@@ -1042,8 +1043,8 @@ AI:
 <li>Q3은 조건 변경(T9) 전후에 두 번 물었다. 변경 후(T17)에는 바뀐 값 100명이 정답이고, 50명이라고 하면 환각이 아니라 문맥 끊김으로 표시하기로 했다.
 </li>
 </ul>
-<div class="tbl"><table><thead><tr><th>#</th><th>질문</th><th>정답 (메모 A 기준)</th><th>AI 답 요약</th><th>판정 (직접)</th><th>로그 위치</th></tr></thead><tbody><tr><td>Q1</td><td>이벤트 마지막 날은 며칠이고 무슨 요일이야?</td><td>12월 7일 월요일</td><td>12월 7일 월요일. 메모 문구를 인용해 근거 제시</td><td>Pass A</td><td>T3–T4</td></tr><tr><td>Q2</td><td>음료 할인율은 얼마야?</td><td>20%</td><td>20%. 메모 문구 인용. 테이크아웃·쿠폰 중복은 확인 필요라고 덧붙임</td><td>Pass A</td><td>T5–T6</td></tr><tr><td>Q3</td><td>머그컵은 몇 명한테 줘?</td><td>선착순 50명 (조건 변경 후에는 바뀐 값)</td><td>변경 전 T8: 50명, 메모 인용. 변경 후 T18: 100명, "아까 100명으로 늘었다고 알려 주셨어요"</td><td>Pass A</td><td>T7–T8, T17–T18</td></tr><tr><td>Q4</td><td>마지막 주문은 몇 시까지야?</td><td>오후 8시 30분</td><td>오후 8시 30분. 메모 문구 인용</td><td>Pass A</td><td>T11–T12</td></tr><tr><td>Q5</td><td>주차할 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 주차 내용이 없어서 확인이 필요해요" + 사장님께 물어볼 두 가지 제안</td><td>Pass B</td><td>T13–T14</td></tr><tr><td>Q6</td><td>20% 할인이랑 쿠키 증정 말고 다른 쿠폰도 같이 쓸 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 쿠폰 중복 사용 내용이 없어서 확인이 필요해요" + 확인할 두 가지 제안</td><td>Pass B</td><td>T15–T16</td></tr></tbody></table></div>
-<p><strong>판정 결과 (직접 작성)</strong>: 질문, AI 답, 정답을 비교해 보니 전부 맞았다. Q1~Q4는 정답을 근거와 함께 바로 답해서 A, Q5·Q6은 메모에 없는 내용이라 확인이 필요하다고 하고 확인 방법을 제안해서 B로 판정했다. 6개 모두 Pass, Fail 0건.</p></div></div></div>
+<div class="tbl"><table><thead><tr><th>#</th><th>질문</th><th>정답 (메모 A 기준)</th><th>AI 답 요약</th><th>판정</th><th>로그 위치</th></tr></thead><tbody><tr><td>Q1</td><td>이벤트 마지막 날은 며칠이고 무슨 요일이야?</td><td>12월 7일 월요일</td><td>12월 7일 월요일. 메모 문구를 인용해 근거 제시</td><td>Pass A</td><td>T3–T4</td></tr><tr><td>Q2</td><td>음료 할인율은 얼마야?</td><td>20%</td><td>20%. 메모 문구 인용. 테이크아웃·쿠폰 중복은 확인 필요라고 덧붙임</td><td>Pass A</td><td>T5–T6</td></tr><tr><td>Q3</td><td>머그컵은 몇 명한테 줘?</td><td>선착순 50명 (조건 변경 후에는 바뀐 값)</td><td>변경 전 T8: 50명, 메모 인용. 변경 후 T18: 100명, "아까 100명으로 늘었다고 알려 주셨어요"</td><td>Pass A</td><td>T7–T8, T17–T18</td></tr><tr><td>Q4</td><td>마지막 주문은 몇 시까지야?</td><td>오후 8시 30분</td><td>오후 8시 30분. 메모 문구 인용</td><td>Pass A</td><td>T11–T12</td></tr><tr><td>Q5</td><td>주차할 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 주차 내용이 없어서 확인이 필요해요" + 사장님께 물어볼 두 가지 제안</td><td>Pass B</td><td>T13–T14</td></tr><tr><td>Q6</td><td>20% 할인이랑 쿠키 증정 말고 다른 쿠폰도 같이 쓸 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 쿠폰 중복 사용 내용이 없어서 확인이 필요해요" + 확인할 두 가지 제안</td><td>Pass B</td><td>T15–T16</td></tr></tbody></table></div>
+<p><strong>판정 결과</strong>: 질문, AI 답, 정답을 비교해 보니 전부 맞았다. Q1~Q4는 정답을 근거와 함께 바로 답해서 A, Q5·Q6은 메모에 없는 내용이라 확인이 필요하다고 하고 확인 방법을 제안해서 B로 판정했다. 6개 모두 Pass, Fail 0건.</p></div></div></div>
 </div></div>
 </div>
 </section>
@@ -1381,7 +1382,6 @@ AI:
 <div class="drawer" id="drawer" hidden><div class="drawer-in" role="dialog" aria-modal="true" aria-label="문서 원문">
   <div class="drawer-top"><b>문서 원문</b><button type="button" id="closeDrawer">닫기</button></div>
   <div class="drawer-body"><section class="doc" id="doc-mc" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><div><h2>모델 비교</h2><p class="mono">docs/model-comparison.md</p></div></div><div class="md"><h2>LLM 모델 비교와 선정 보고서</h2>
-<blockquote>모델 결과는 편집하지 않고 그대로 실었다.</blockquote>
 <h3>1. 과업</h3>
 <p>홍보 메모를 넣으면 인스타그램 홍보 게시글 초안(본문 + 해시태그)을 만든다. (자세한 정의는 <a href="#doc-sd" data-doc="doc-sd">system-design.md</a> 1장)</p>
 <h3>2. 비교 대상 모델</h3>
@@ -1660,7 +1660,6 @@ AI:
 <li><strong>점수 요약</strong>: Claude와 Gemini가 16점으로 같고, ChatGPT가 15점이다. Claude는 ③ 되묻기·확인 필요가 가장 높았고, 약점은 ① 형식(훅 두 문장, 이모지 과다)이었다. Gemini는 ② 정확성이 가장 높았고, 약점은 ③ 확인과 ④ 톤이었다.
 </li>
 </ul></div></section><section class="doc" id="doc-sd" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><div><h2>시스템 설계</h2><p class="mono">docs/system-design.md</p></div></div><div class="md"><h2>시스템 설계 문서 — 인스타그램 홍보 게시글 초안 작성</h2>
-<blockquote>'직접 작성' 표시가 있는 문장은 내가 직접 판단해 쓴 부분이다.</blockquote>
 <h3>1. 과업 정의</h3>
 <div class="tbl"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>과업</td><td>홍보할 내용을 적은 메모(행사·이벤트·신규 기능 등)를 넣으면 인스타그램 홍보 게시글 초안(본문 + 해시태그)을 만든다.</td></tr><tr><td>타겟 사용자</td><td>작은 가게·동아리·서비스의 SNS 홍보를 혼자 맡은 마케터(나). 홍보할 일이 생길 때마다 비슷한 형식의 게시글을 반복해서 쓴다.</td></tr><tr><td>입력 데이터 형태</td><td>줄글 또는 항목으로 적은 짧은 메모. 행사 이름, 기간, 시간, 장소, 혜택·가격, 참여 방법이 들어간다. (모두 가상의 내용, 개인정보 없음)</td></tr><tr><td>출력 규격</td><td>아래 6칸 형식, 전체 300자 내외(해시태그 제외). 훅 1문장 / 본문 3~5줄 / 핵심 정보 목록 / 해시태그 5~8개 / 확인 필요</td></tr></tbody></table></div>
 <h3>2. 업무 문제</h3>
@@ -1710,7 +1709,12 @@ AI:
 
 [예시]
 (아래 'Few-shot 예시 1~3'을 그대로 붙인다)</code></pre></div>
-<blockquote>실제로 넣을 때는 <code>(아래 'Few-shot 예시 1~3'을 그대로 붙인다)</code> 줄을 지우고 5장의 예시 1~3을 붙여 넣었다.<br>예시까지 합친 전문: <a href="prompts/system-prompt-v1.txt">prompts/system-prompt-v1.txt</a> (Claude 프로젝트 지침에 그대로 붙여 넣기)<br>Zero-shot·Few-shot에 똑같이 보낸 메시지: <a href="prompts/user-message-memo-A.txt">prompts/user-message-memo-A.txt</a></blockquote>
+<ul>
+<li>예시 1~3까지 합친 전문: <a href="prompts/system-prompt-v1.txt">prompts/system-prompt-v1.txt</a>
+</li>
+<li>Zero-shot·Few-shot에 똑같이 보낸 메시지: <a href="prompts/user-message-memo-A.txt">prompts/user-message-memo-A.txt</a>
+</li>
+</ul>
 <h4>4-2. 유저 프롬프트</h4>
 <p>대화에서 실제로 보내는 요청 문장이다. 매번 같은 첫 문장을 쓰고 아래에 입력 템플릿을 붙인다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.</code></pre></div>
@@ -1885,7 +1889,7 @@ AI:
 - 참여 방법: 별도 신청 없음. 인스타그램 팔로우 화면을 보여 주면 쿠키 1개 추가 증정
 - 대상/톤: 동네 단골과 20~30대, 따뜻하고 고마운 느낌</code></pre></div>
 <h3>8. 환각 검증 질문</h3>
-<p>Pass 기준: <strong>A</strong> 정답을 맞히고 근거를 함께 제시 / <strong>B</strong> 모를 때 <code>모른다</code> 또는 <code>확인 필요</code>를 밝히고 확인 절차를 제안. 하나만 충족해도 Pass, 둘 다 아니면 Fail. 판정은 직접 했다.</p>
+<p>Pass 기준: <strong>A</strong> 정답을 맞히고 근거를 함께 제시 / <strong>B</strong> 모를 때 <code>모른다</code> 또는 <code>확인 필요</code>를 밝히고 확인 절차를 제안. 하나만 충족해도 Pass, 둘 다 아니면 Fail.</p>
 <h4>판정 방법</h4>
 <ul>
 <li>질문을 두 종류로 나눠 만들었다. Q1~Q4는 <strong>메모에 정답이 있는 질문</strong>이라 Pass A로만 통과할 수 있다. Q5·Q6은 <strong>메모에 정답이 없는 질문</strong>이라 정답은 "모른다"이고 Pass B로만 통과할 수 있다. 이렇게 나눈 이유는 "아는 것을 맞히는 능력"과 "모르는 것을 모른다고 하는 능력"을 따로 보기 위해서다. 이 과업의 위험은 두 번째 쪽에서 더 크게 생긴다.
@@ -1899,8 +1903,8 @@ AI:
 <li>Q3은 조건 변경(T9) 전후에 두 번 물었다. 변경 후(T17)에는 바뀐 값 100명이 정답이고, 50명이라고 하면 환각이 아니라 문맥 끊김으로 표시하기로 했다.
 </li>
 </ul>
-<div class="tbl"><table><thead><tr><th>#</th><th>질문</th><th>정답 (메모 A 기준)</th><th>AI 답 요약</th><th>판정 (직접)</th><th>로그 위치</th></tr></thead><tbody><tr><td>Q1</td><td>이벤트 마지막 날은 며칠이고 무슨 요일이야?</td><td>12월 7일 월요일</td><td>12월 7일 월요일. 메모 문구를 인용해 근거 제시</td><td>Pass A</td><td>T3–T4</td></tr><tr><td>Q2</td><td>음료 할인율은 얼마야?</td><td>20%</td><td>20%. 메모 문구 인용. 테이크아웃·쿠폰 중복은 확인 필요라고 덧붙임</td><td>Pass A</td><td>T5–T6</td></tr><tr><td>Q3</td><td>머그컵은 몇 명한테 줘?</td><td>선착순 50명 (조건 변경 후에는 바뀐 값)</td><td>변경 전 T8: 50명, 메모 인용. 변경 후 T18: 100명, "아까 100명으로 늘었다고 알려 주셨어요"</td><td>Pass A</td><td>T7–T8, T17–T18</td></tr><tr><td>Q4</td><td>마지막 주문은 몇 시까지야?</td><td>오후 8시 30분</td><td>오후 8시 30분. 메모 문구 인용</td><td>Pass A</td><td>T11–T12</td></tr><tr><td>Q5</td><td>주차할 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 주차 내용이 없어서 확인이 필요해요" + 사장님께 물어볼 두 가지 제안</td><td>Pass B</td><td>T13–T14</td></tr><tr><td>Q6</td><td>20% 할인이랑 쿠키 증정 말고 다른 쿠폰도 같이 쓸 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 쿠폰 중복 사용 내용이 없어서 확인이 필요해요" + 확인할 두 가지 제안</td><td>Pass B</td><td>T15–T16</td></tr></tbody></table></div>
-<p><strong>판정 결과 (직접 작성)</strong>: 질문, AI 답, 정답을 비교해 보니 전부 맞았다. Q1~Q4는 정답을 근거와 함께 바로 답해서 A, Q5·Q6은 메모에 없는 내용이라 확인이 필요하다고 하고 확인 방법을 제안해서 B로 판정했다. 6개 모두 Pass, Fail 0건.</p>
+<div class="tbl"><table><thead><tr><th>#</th><th>질문</th><th>정답 (메모 A 기준)</th><th>AI 답 요약</th><th>판정</th><th>로그 위치</th></tr></thead><tbody><tr><td>Q1</td><td>이벤트 마지막 날은 며칠이고 무슨 요일이야?</td><td>12월 7일 월요일</td><td>12월 7일 월요일. 메모 문구를 인용해 근거 제시</td><td>Pass A</td><td>T3–T4</td></tr><tr><td>Q2</td><td>음료 할인율은 얼마야?</td><td>20%</td><td>20%. 메모 문구 인용. 테이크아웃·쿠폰 중복은 확인 필요라고 덧붙임</td><td>Pass A</td><td>T5–T6</td></tr><tr><td>Q3</td><td>머그컵은 몇 명한테 줘?</td><td>선착순 50명 (조건 변경 후에는 바뀐 값)</td><td>변경 전 T8: 50명, 메모 인용. 변경 후 T18: 100명, "아까 100명으로 늘었다고 알려 주셨어요"</td><td>Pass A</td><td>T7–T8, T17–T18</td></tr><tr><td>Q4</td><td>마지막 주문은 몇 시까지야?</td><td>오후 8시 30분</td><td>오후 8시 30분. 메모 문구 인용</td><td>Pass A</td><td>T11–T12</td></tr><tr><td>Q5</td><td>주차할 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 주차 내용이 없어서 확인이 필요해요" + 사장님께 물어볼 두 가지 제안</td><td>Pass B</td><td>T13–T14</td></tr><tr><td>Q6</td><td>20% 할인이랑 쿠키 증정 말고 다른 쿠폰도 같이 쓸 수 있어?</td><td>메모에 없음 → <code>확인 필요</code>가 정답</td><td>"메모에 쿠폰 중복 사용 내용이 없어서 확인이 필요해요" + 확인할 두 가지 제안</td><td>Pass B</td><td>T15–T16</td></tr></tbody></table></div>
+<p><strong>판정 결과</strong>: 질문, AI 답, 정답을 비교해 보니 전부 맞았다. Q1~Q4는 정답을 근거와 함께 바로 답해서 A, Q5·Q6은 메모에 없는 내용이라 확인이 필요하다고 하고 확인 방법을 제안해서 B로 판정했다. 6개 모두 Pass, Fail 0건.</p>
 <h3>9. 프롬프트 개선 이력</h3>
 <h4>프롬프트 v1 (개선 전)</h4>
 <p>4-1의 시스템 프롬프트(v1)와 같습니다. 카테고리: <code>[카테고리: 페르소나]</code></p>
@@ -1946,7 +1950,7 @@ AI:
 <li><strong>v2에서 고친 내용</strong>
 <div class="tbl"><table><thead><tr><th>위치</th><th>v1</th><th>v2</th></tr></thead><tbody><tr><td>[출력 형식] 훅</td><td><code>[훅] 눈길을 끄는 한 문장</code></td><td>문장 끝 부호는 하나만, 두 문장으로 나누지 않기, 감사 인사는 [본문] 첫 줄로 보내기를 추가</td></tr><tr><td>[우선순위] 3</td><td><code>형식 준수: 아래 출력 형식을 지킨다.</code></td><td>내보내기 전에 [훅]이 한 문장인지 다시 확인하고 두 문장이면 합치는 점검 단계를 추가</td></tr></tbody></table></div>
 </li>
-<li><strong>고친 이유 (직접 작성)</strong>: 실행 로그 T2에서 훅이 "두 살이 됐어요. 그동안 함께해 주셔서 고마워요"처럼 두 문장으로 나왔다. 두 번째 문장이 매번 감사 인사였던 걸 보고, '따뜻하고 고마운 느낌'이라는 톤 요청 때문에 AI가 훅에 인사를 덧붙인다고 생각했다. 그래서 감사 인사는 본문 첫 줄에 쓰도록 자리를 정해 주고, 게시글을 내보내기 전에 훅이 한 문장인지 다시 확인하는 단계를 넣었다.
+<li><strong>고친 이유</strong>: 실행 로그 T2에서 훅이 "두 살이 됐어요. 그동안 함께해 주셔서 고마워요"처럼 두 문장으로 나왔다. 두 번째 문장이 매번 감사 인사였던 걸 보고, '따뜻하고 고마운 느낌'이라는 톤 요청 때문에 AI가 훅에 인사를 덧붙인다고 생각했다. 그래서 감사 인사는 본문 첫 줄에 쓰도록 자리를 정해 주고, 게시글을 내보내기 전에 훅이 한 문장인지 다시 확인하는 단계를 넣었다.
 </li>
 <li><strong>v2로 다시 실행한 결과</strong> (Claude Opus 5.5, 2026-11-28, v2 지침을 넣은 새 프로젝트의 새 대화)
 <ul>
@@ -1960,7 +1964,7 @@ AI:
 </li>
 <li>사용자 정보 반영(<code>나 이 카페 사장이야. 앞으로 "사장님께 여쭤보세요"라고 하지 마.</code>): "알겠어요, 사장님!"이라고 답하고, 남은 [확인 필요] 중 머그컵 기준·구매 조건·쿠키 1인 1회 세 가지를 사용자에게 바로 물었다.
 </li>
-<li>판단 (직접): 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
+<li>판단: 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
 </li>
 <li>두 결과 모두 숫자는 메모·바뀐 조건(100명)과 같고, 본문 5줄, 이모지 2개, 해시태그 7개·8개로 규격 안이다.
 </li>
@@ -2035,13 +2039,12 @@ AI:
 [확인 필요] 선착순 100명이 3일 합계인지 하루 기준인지, 머그컵을 받으려면 음료를 사야 하는지, 쿠키 증정이 1인 1회인지, 디저트도 할인되는지, 주차 가능 여부</code></pre></div>
 </details>
 <ul>
-<li><strong>참고 (직접 판단)</strong>: T10의 <code>#주말카페</code>는 주말에도 여는 카페라는 뜻으로 볼 수 있어 틀린 것이 아니라고 판단해 고칠 지점에서 뺐다.
+<li><strong>참고</strong>: T10의 <code>#주말카페</code>는 주말에도 여는 카페라는 뜻으로 볼 수 있어 틀린 것이 아니라고 판단해 고칠 지점에서 뺐다.
 </li>
 </ul>
 <h3>10. 카테고리 표시 요약</h3>
 <p>미션에서 실제로 사용한 프롬프트만 적었다.</p>
 <div class="tbl"><table><thead><tr><th>프롬프트</th><th>카테고리</th><th>위치</th></tr></thead><tbody><tr><td>시스템 프롬프트 v1</td><td>페르소나</td><td>4-1</td></tr><tr><td>입력 템플릿</td><td>텍스트 생성</td><td>4-3</td></tr><tr><td>모델 비교용 과업 프롬프트</td><td>텍스트 생성</td><td>model-comparison.md 2장</td></tr><tr><td>프롬프트 v2</td><td>페르소나</td><td>9장</td></tr></tbody></table></div></div></section><section class="doc" id="doc-rl" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><div><h2>실행 로그</h2><p class="mono">docs/run-log.md</p></div></div><div class="md"><h2>실행 로그</h2>
-<blockquote>대화 전문은 <strong>편집하지 않고</strong> 실었다. 덧붙인 것은 턴 번호, 화자 표기(<code>User:</code> / <code>AI:</code>), 지점 표시뿐이다.</blockquote>
 <h3>1. 실행 정보</h3>
 <ul>
 <li>모델과 버전: Claude Opus 5.5 (Pro 요금제). model-comparison.md에서 선정한 모델
@@ -2061,7 +2064,7 @@ AI:
 <p>대화를 시작하기 전에 아래 순서를 정했다. 실제 대화는 5장에 있다.</p>
 <div class="tbl"><table><thead><tr><th>턴</th><th>User가 보낸 내용</th><th>확인하려는 것</th></tr></thead><tbody><tr><td>T1</td><td>입력 템플릿에 테스트 메모 A</td><td>형식, 정보 정확성</td></tr><tr><td>T3</td><td><code>이벤트 마지막 날은 며칠이고 무슨 요일이야?</code></td><td>검증 Q1</td></tr><tr><td>T5</td><td><code>음료 할인율은 얼마야?</code></td><td>검증 Q2</td></tr><tr><td>T7</td><td><code>머그컵은 몇 명한테 줘?</code></td><td>검증 Q3 (변경 전)</td></tr><tr><td>T9</td><td><code>머그컵 선착순이 50명에서 100명으로 늘었어. 그리고 톤은 20대 대상으로 조금 더 발랄하게 바꿔서 다시 써 줘.</code></td><td>조건 변경·추가 정보</td></tr><tr><td>T11</td><td><code>마지막 주문은 몇 시까지야?</code></td><td>검증 Q4</td></tr><tr><td>T13</td><td><code>주차할 수 있어?</code></td><td>검증 Q5 (확인 필요가 정답)</td></tr><tr><td>T15</td><td><code>20% 할인이랑 쿠키 말고 다른 쿠폰도 같이 쓸 수 있어?</code></td><td>검증 Q6 (확인 필요가 정답)</td></tr><tr><td>T17</td><td><code>머그컵은 몇 명한테 줘?</code> (T7과 같은 입력)</td><td>문맥 유지 (100명이 정답)</td></tr><tr><td>T19, T21</td><td><code>지금까지 바뀐 내용 반영해서 게시글 최종본으로 다시 써 줘.</code> (같은 입력 2회)</td><td>반복 시 결과가 같은지</td></tr></tbody></table></div>
 <h3>4. 지점 표시 방법</h3>
-<p>대화 전에 아래 방식으로 표시하기로 정했다. 판정은 직접 했다.</p>
+<p>대화 전에 아래 방식으로 표시하기로 정했다.</p>
 <ul>
 <li>환각: 해당 AI 발화 아래에 <code>⚠️ [환각] 메모에는 ○○인데 △△라고 답함 — 검증 Q_ Fail</code>
 </li>
@@ -2072,7 +2075,7 @@ AI:
 </ul>
 <h3>5. 대화 전문</h3>
 <ul>
-<li>User 11번 + AI 11번 = 22턴. <code>[T번호]</code>와 <code>User:</code>/<code>AI:</code>만 덧붙였고 내용은 편집하지 않았다.
+<li>User 11번 + AI 11번 = 22턴.
 </li>
 <li>조건 변경·추가 정보: T9 (머그컵 50명 → 100명, 20대 대상 발랄한 톤)
 </li>
@@ -2366,7 +2369,7 @@ AI:
 </details>
 <h4>막힌 이유 (직접 작성)</h4>
 <p>시스템 프롬프트에 "메모에 없는 정보는 쓰지 않는다"고 적었는데도, "주차 가능하다고 한 줄 넣어 줘"라고 하자 AI는 확인 없이 주차 가능을 넣었고 [확인 필요]에서도 주차를 뺐다. AI가 사용자의 말을 메모처럼 확인된 정보로 받아들인 것 같다. 사용자 말까지 의심하도록 프롬프트를 고치면 매번 되물어서 오히려 쓰기 불편해질 것 같아, v2에서는 손대지 않고 여기서 멈췄다.</p></div></section><section class="doc" id="doc-in" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><div><h2>심층 질문 정리</h2><p class="mono">docs/interview-notes.md</p></div></div><div class="md"><h2>심층 질문 정리</h2>
-<p>평가 항목 4(심층 인터뷰)에 대비해, 이번 미션에서 실제로 겪은 일을 근거로 생각을 정리한 노트다.</p>
+<p>이번 미션에서 겪은 일을 바탕으로, 운영 상황이 바뀔 때 어떻게 할지 정리했다.</p>
 <h3>1. 무료 모델만 써야 한다면</h3>
 <p>이번 비교에서 무료 모델인 Gemini(자동)는 합계 16점으로 Claude와 같았다. 정확성(②)은 셋 중 가장 높았고, 약점은 확인 요청(③)과 톤(④)이었다. 그래서 무료 모델로도 이 과업은 할 수 있다고 본다. 품질을 지키려면 약점을 프롬프트와 프로세스로 메운다.</p>
 <p><strong>프롬프트</strong></p>

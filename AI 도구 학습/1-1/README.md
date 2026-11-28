@@ -19,12 +19,12 @@
 
 ## 진행 체크리스트
 
-- [x] model-comparison.md: 세 모델에 공통 프롬프트 실행 → 결과 원문·버전·시점 기록 → 점수와 근거 → 선정 결론(직접 작성)
+- [x] model-comparison.md: 세 모델에 공통 프롬프트 실행 → 결과 원문·버전·시점 기록 → 점수와 근거 → 선정 결론
 - [x] system-design.md 6장: 선정 모델에 Zero-shot 먼저 실행 → Few-shot과 비교 기록, 단계적 추론 유도 여부
 - [x] run-log.md: 시스템 프롬프트 v1 적용 후 10턴 이상 대화(조건 변경·같은 입력 반복 포함) → 원문 붙여넣기
-- [x] system-design.md 8장: 검증 질문 6개 Pass/Fail 직접 판정
+- [x] system-design.md 8장: 검증 질문 6개 Pass/Fail 판정
 - [x] run-log.md: 환각·문맥 끊김 지점 표시
-- [x] system-design.md 9장: 프롬프트 v2 작성, 고친 이유(직접 작성), 다시 실행한 결과
+- [x] system-design.md 9장: 프롬프트 v2 작성, 고친 이유, 다시 실행한 결과
 - [x] unresolved.md: 막힌 과업 2건 이상
 - [x] 작업 기록 갱신, 키·비밀번호·이메일이 문서에 없는지 확인
 
