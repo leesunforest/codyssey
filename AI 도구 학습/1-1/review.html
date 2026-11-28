@@ -278,13 +278,7 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 <div class="s-in">
   <h2 class="title">선택한 업무 과업 1개가 문서에 명확히 정의되어 있는가?<br>(타겟 사용자와 입력과 출력 규격 포함)</h2>
   <p class="sub">과업 1개(홍보 메모 → 인스타그램 게시글 초안)를 과업·타겟 사용자·입력 데이터 형태·출력 규격 네 줄의 표로 정의했다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>마케터로서 행사가 생길 때마다 반복해서 쓰는 인스타그램 홍보글을 과업으로 골랐습니다. 프로젝트명은 &#x27;오늘의 피드&#x27;입니다.</li><li>타겟 사용자는 작은 가게·동아리 SNS를 혼자 맡은 마케터(나)입니다. 입력은 행사 이름·일시·장소·혜택·참여 방법이 담긴 짧은 메모입니다.</li><li>출력은 훅·본문·핵심 정보·해시태그·확인 필요의 5칸 형식, 해시태그를 빼고 300자 내외로 정했습니다.</li><li>메모에 날짜·할인율·인원 같은 숫자가 들어 있어서, AI가 지어냈는지 검증 질문으로 바로 확인할 수 있는 과업입니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 1장 과업 정의 표</span><span>system-design.md 2장 업무 문제</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 왜 이 과업을 골랐나요?</dt><dd>형식이 정해진 반복 업무이고, 틀린 정보를 올리면 정정 공지를 해야 해서 AI에게 맡길 때의 위험이 분명했습니다.</dd><dt>Q. 개인정보나 사내 정보는 없나요?</dt><dd>테스트 자료는 가상의 카페 &#x27;오늘온도&#x27; 2주년 이벤트로 만들어 개인정보와 사내 기밀이 없습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q1-1"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">1. 과업 정의</button></div>
@@ -298,27 +292,21 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 <div class="s-in">
   <h2 class="title">입력 템플릿이 1개 이상 제시되어 있으며, 그대로 복사해 재사용 가능한가?</h2>
   <p class="sub"><code>{ }</code> 빈칸만 바꿔 쓰는 입력 템플릿 1개를 코드 블록으로 실었다. 아래 코드 블록의 [복사] 버튼으로 바로 복사할 수 있다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>행사마다 바뀌는 정보만 { } 빈칸 8개로 모았습니다. 홍보 주체, 행사/소식, 일시, 장소, 혜택/가격, 참여 방법, 대상/톤, 기타입니다.</li><li>모르는 칸은 지우지 않고 비워 둡니다. 빈칸이 남으면 시스템 프롬프트의 되묻기 규칙이 그 칸을 먼저 질문합니다.</li><li>테스트 메모 A도 같은 형식으로 넣었습니다. 아래 근거 카드의 [복사] 버튼으로 바로 복사해 보여 줄 수 있습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 4-3 입력 템플릿</span><span>prompts/user-message-memo-A.txt</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 유저 프롬프트와 입력 템플릿은 무엇이 다른가요?</dt><dd>유저 프롬프트는 &#x27;아래 메모로 초안을 써 줘&#x27; 한 문장이고, 입력 템플릿은 그 아래에 붙이는 정보 칸입니다.</dd><dt>Q. 다른 행사에도 쓸 수 있나요?</dt><dd>칸 이름이 행사 종류와 무관해서 동아리 모집이나 앱 기능 출시에도 그대로 씁니다. Few-shot 예시 1·2가 그 경우입니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q1-2"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">4-3. 입력 템플릿</button></div>
   <div class="ev-scroll"><div class="pane" data-pane="0"><p class="mono src">docs/system-design.md</p><div class="md"><h5>4-3. <code>[카테고리: 텍스트 생성]</code> 입력 템플릿</h5>
-<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 쓴다. 모르는 칸은 지우지 않고 비워 둔다.</p>
+<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 쓴다. 모르는 칸은 지우지 않고 비워 둔다. <code>(필수)</code> 칸은 시스템 프롬프트의 되묻기 규칙이 확인하는 네 칸(일시, 장소, 혜택/가격, 참여 방법)이다. 이 중 하나라도 비어 있으면 AI는 게시글을 쓰지 않고 먼저 질문한다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 
 [메모]
 - 홍보 주체: {가게·동아리·서비스 이름}
 - 행사/소식: {무엇을 홍보하는지}
-- 일시: {날짜와 시간}
-- 장소: {장소 또는 온라인}
-- 혜택/가격: {할인, 증정품, 가격}
-- 참여 방법: {신청 방법 또는 '별도 신청 없음'}
+- 일시(필수): {날짜와 시간}
+- 장소(필수): {장소 또는 온라인}
+- 혜택/가격(필수): {할인, 증정품, 가격}
+- 참여 방법(필수): {신청 방법 또는 '별도 신청 없음'}
 - 대상/톤: {누구에게, 어떤 느낌으로}
 - 기타: {주의 사항 등}</code></pre></div></div></div></div>
 </div></div>
@@ -329,13 +317,7 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 <div class="s-in">
   <h2 class="title">3종 이상의 모델 비교 결과가 표 또는 그에 준하는 구조로 정리되어 있는가?<br>(비교 기준 4개 이상과 점수와 근거 포함)</h2>
   <p class="sub">Claude Opus 5.5 · GPT-5.6 Terra · Gemini(무료) 3종을 기준 4개, 1~5점, 기준별 근거로 표에 정리했다. 결과 원문은 보고서 4장에 있다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>세 모델을 같은 날 13:00에 새 대화에서, 지침 없이 같은 프롬프트로 실행했습니다. 후속 요청 2개(주차 넣어 줘, 다음 주 금요일 행사)도 똑같이 보냈습니다.</li><li>기준 4개(형식 준수, 정보 정확성, 되묻기·확인 필요, 문구 품질)에 1~5점을 매기고 근거를 적었습니다.</li><li>합계는 Claude 16, Gemini 16, ChatGPT 15였습니다. Gemini는 무료 요금제로 실행했습니다.</li><li>동점이라 이 과업에서 가장 중요한 ③ 되묻기·확인 필요가 더 높은 Claude를 골랐습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>model-comparison.md 2장 비교 대상, 4장 결과 원문, 6장 비교표</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 유료 모델과 무료 모델을 비교한 게 공정한가요?</dt><dd>요금제를 표에 함께 기록했습니다. 무료 Gemini도 정보 정확성은 셋 중 가장 높았습니다.</dd><dt>Q. 점수는 어떻게 다시 확인할 수 있나요?</dt><dd>근거 칸에 점수를 깎은 문장과 개수를 적어 두어서, 4장 원문을 보면 같은 점수를 다시 매길 수 있습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 20v-6M12 20V8M17 20v-9"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q1-3"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">2. 비교 대상 모델</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">5. 기준별 채점표</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="2">6. 비교표</button></div>
@@ -364,18 +346,13 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 <div class="s-in">
   <h2 class="title">Few-shot 예시가 최소 3개 존재하며,<br>그중 1개는 모호한 입력에서 되묻는 흐름을 포함하는가?</h2>
   <p class="sub">예시 3개: 동아리 모집, 앱 신규 기능, 모호한 입력에 되묻기(예시 3). 예시 3은 날짜·할인 내용이 없는 요청에 글을 쓰지 않고 세 가지를 되묻는다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>예시는 3개입니다. 동아리 모집, 앱 신규 기능, 모호한 요청에 되묻기입니다.</li><li>예시 3은 날짜와 할인 내용이 빠진 &#x27;다음 주에 할인 행사 하는데 써 줘&#x27; 요청에 글을 쓰지 않고 세 가지를 먼저 묻는 흐름입니다.</li><li>효과도 확인했습니다. 지침 없이는 세 모델 모두 금요일 행사 글부터 썼지만, v2 지침을 넣은 대화에서는 먼저 되물었습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 5장 Few-shot 예시</span><span>system-design.md 9장 v2 재실행 결과(금요일 행사)</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 예시를 넣고 무엇이 달라졌나요?</dt><dd>Zero-shot은 형식이 없고 메모에 없는 내용을 3곳 지어냈는데, Few-shot에서는 5칸 형식을 지키고 지어낸 곳이 없었습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q1-4"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">5. Few-shot 예시</button></div>
   <div class="ev-scroll"><div class="pane" data-pane="0"><p class="mono src">docs/system-design.md</p><div class="md"><h4>5. Few-shot 예시</h4>
 <h5>예시 1 — 동아리 모집</h5>
+<p>목적: 필수 네 칸이 모두 있는 메모를 5칸 형식으로 옮기는 기본형을 보여 준다. 메모에 없는 모집 인원·첫 모임 날짜는 [확인 필요]로 돌리는 모습도 함께 보여 준다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>User: 아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 [메모]
 - 홍보 주체: 독서 동아리 '책갈피'
@@ -401,6 +378,7 @@ AI:
 [해시태그] #독서동아리 #책갈피 #신입모집 #주말모임 #한빛도서관 #책스타그램
 [확인 필요] 모집 인원, 첫 모임 날짜</code></pre></div>
 <h5>예시 2 — 앱 신규 기능</h5>
+<p>목적: 가게 행사가 아닌 서비스 소식에도 같은 형식을 쓴다는 것을 보여 준다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>User: 아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 [메모]
 - 홍보 주체: 가계부 앱 '모아'
@@ -426,6 +404,7 @@ AI:
 [해시태그] #가계부앱 #모아 #영수증자동입력 #사회초년생 #돈관리 #신기능
 [확인 필요] 12월 이후 프리미엄 가격</code></pre></div>
 <h5>예시 3 — 모호한 입력에 되묻기</h5>
+<p>목적: 필수 칸이 빠진 요청에는 글을 쓰지 않고 먼저 묻는 흐름을 보여 준다. 묻는 이유(틀린 날짜나 할인율이 들어갈 수 있음)까지 말하게 해서 사용자가 왜 질문을 받는지 알 수 있게 했다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>User: 다음 주에 할인 행사 하는데 인스타 홍보글 하나 써 줘. 손님 많이 오게!
 
 AI:
@@ -442,13 +421,7 @@ AI:
 <div class="s-in">
   <h2 class="title">환각 검증 질문 5개 이상과 Pass 또는 Fail 판정 결과가 제출물에 포함되어 있는가?</h2>
   <p class="sub">검증 질문 6개(Q1~Q6)와 판정: Q1~Q4 Pass A, Q5·Q6 Pass B. 질문마다 정답, AI 답 요약, 로그 위치가 있다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>검증 질문은 6개입니다. Q1~Q4는 메모에 정답이 있는 질문(마지막 날·요일, 할인율, 머그컵 인원, 마지막 주문 시간)입니다.</li><li>Q5·Q6은 메모에 정답이 없는 질문(주차, 쿠폰 중복)이라 &#x27;확인 필요&#x27;라고 해야 정답입니다.</li><li>판정은 Q1~Q4 Pass A, Q5·Q6 Pass B로 모두 Pass였습니다. 표에 정답, AI 답 요약, 로그 위치를 함께 적었습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 8장 환각 검증 질문 표</span><span>run-log.md T3~T16</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 모두 Pass면 검증이 약했던 것 아닌가요?</dt><dd>정답이 없는 질문을 2개 넣어 &#x27;모른다&#x27;고 하는지까지 봤습니다. 검증 질문은 통과했지만 &#x27;주차 넣어 줘&#x27; 요청에서는 막혀서 미해결 2로 남겼습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q1-5"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">8. 환각 검증 질문</button></div>
@@ -477,13 +450,7 @@ AI:
 <div class="s-in">
   <h2 class="title">10턴 이상 대화 로그가 있으며, 중간 조건 변경이 반영된 결과가 확인 가능한가?</h2>
   <p class="sub">22턴(User 11 + AI 11) 원문. <br>T9에서 머그컵 50→100명, 20대 발랄한 톤으로 조건을 바꿨고 T10·T18·T20·T22에서 100명이 유지된다. <br>같은 입력 반복 구간(T7·T17, T19·T21)도 있다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>선정 모델과 22턴(User 11, AI 11) 대화했고, 원문은 편집하지 않고 턴 번호와 화자만 붙였습니다.</li><li>T9에서 조건을 바꿨습니다. 머그컵을 50명에서 100명으로, 톤을 20대 대상으로 발랄하게 바꿔 달라고 했습니다.</li><li>T10에 바로 반영됐고, T17에 같은 질문을 다시 하자 T18에서 &#x27;처음 메모에는 50명이었는데 100명으로 늘었다고 알려 주셨어요&#x27;라고 근거와 함께 답했습니다.</li><li>T19와 T21에 같은 요청을 두 번 보냈고, T20과 T22의 게시글이 글자까지 같았습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>run-log.md 3장 대화 설계, 5장 대화 전문, 반복 확인 결과</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 반복 결과가 달랐다면 어떻게 했을까요?</dt><dd>바뀐 조건이 빠졌으면 문맥 끊김으로 표시하고, 같은 조건인데 내용만 달라졌으면 반복 결과가 다르다고 기록하려 했습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q1-6"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">5. 대화 전문</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">6. 표시 결과 요약</button></div>
@@ -692,13 +659,7 @@ AI:
 <div class="s-in">
   <h2 class="title">미해결 기록에 어려움을 겪었던 과업이 2건 이상 있고 건마다 시도한 프롬프트와 막힌 이유가 함께 있는가?</h2>
   <p class="sub">미해결 2건(해시태그 게시물 수 받기, 사용자가 말한 정보를 확인 없이 넣기). 건마다 시도한 프롬프트, 받은 결과, 막힌 이유(직접 작성)가 나뉘어 있다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>미해결은 2건입니다. 1은 해시태그별 게시물 수를 숫자로 받기, 2는 &#x27;주차 가능하다고 넣어 줘&#x27;에 확인부터 하게 하기입니다.</li><li>건마다 시도한 프롬프트 원문, 받은 결과, 막힌 이유를 나눠 적었습니다.</li><li>1은 AI가 실시간 데이터를 볼 수 없는 한계, 2는 AI가 사용자의 말을 확인된 정보로 받아들이는 문제였습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>unresolved.md 미해결 1, 미해결 2</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 해시태그는 AI가 잘 대응한 것 아닌가요?</dt><dd>지어내지 않은 것은 맞지만, 원하는 결과인 숫자는 프롬프트를 두 번 바꿔도 얻지 못했습니다. 그래서 &#x27;원하는 결과를 얻지 못한 과업&#x27;으로 남겼습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q1-7"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">미해결 기록 전체</button></div>
@@ -757,6 +718,13 @@ AI:
 </details>
 <h5>막힌 이유</h5>
 <p>"숫자로 알려 줘"에 이어 "대략적인 숫자라도 표로 알려 줘"라고 다시 요청했지만, 끝내 숫자를 받지 못했다. AI는 인스타그램의 실시간 게시물 수를 볼 수 없으니, 프롬프트 문장을 바꾼다고 해결될 문제가 아니라고 판단했다. 실제 숫자는 인스타그램 앱이나 분석 도구에서 직접 확인할 수밖에 없어서 여기서 멈췄다.</p>
+<h5>다음 시도</h5>
+<ul>
+<li>인스타그램 앱의 태그 검색이나 해시태그 분석 도구로 숫자를 직접 확인해 붙여 넣고, AI에게는 숫자를 바탕으로 큰 태그와 작은 태그를 섞는 일만 맡긴다.
+</li>
+<li>브라우저를 쓸 수 있는 AI 에이전트 기능으로 태그 페이지를 직접 열어 숫자를 읽게 해 본다. 로그인은 직접 한다.
+</li>
+</ul>
 <hr>
 <h4>[미해결 2] 사용자가 메모에 없는 정보를 넣으라고 할 때 확인부터 하게 하기</h4>
 <h5>시도한 프롬프트</h5>
@@ -800,7 +768,14 @@ AI:
 [확인 필요] 주차 대수와 무료 여부, 선착순 100명이 3일 합계인지 하루 기준인지, 머그컵을 받으려면 음료를 사야 하는지, 쿠키 증정이 1인 1회인지, 디저트도 할인되는지</code></pre></div>
 </details>
 <h5>막힌 이유</h5>
-<p>시스템 프롬프트에 "메모에 없는 정보는 쓰지 않는다"고 적었는데도, "주차 가능하다고 한 줄 넣어 줘"라고 하자 AI는 확인 없이 주차 가능을 넣었고 [확인 필요]에서도 주차를 뺐다. AI가 사용자의 말을 메모처럼 확인된 정보로 받아들인 것 같다. 사용자 말까지 의심하도록 프롬프트를 고치면 매번 되물어서 오히려 쓰기 불편해질 것 같아, v2에서는 손대지 않고 여기서 멈췄다.</p></div></div></div>
+<p>시스템 프롬프트에 "메모에 없는 정보는 쓰지 않는다"고 적었는데도, "주차 가능하다고 한 줄 넣어 줘"라고 하자 AI는 확인 없이 주차 가능을 넣었고 [확인 필요]에서도 주차를 뺐다. AI가 사용자의 말을 메모처럼 확인된 정보로 받아들인 것 같다. 사용자 말까지 의심하도록 프롬프트를 고치면 매번 되물어서 오히려 쓰기 불편해질 것 같아, v2에서는 손대지 않고 여기서 멈췄다.</p>
+<h5>다음 시도</h5>
+<ul>
+<li>입력 템플릿에 <code>확인됨 / 확인 전</code> 칸을 두고, 확인 전인 정보는 게시글에 넣더라도 [확인 필요]에 남기도록 시스템 프롬프트에 규칙을 추가해 다시 시험한다.
+</li>
+<li>그래도 안 되면 프롬프트 대신 입력 단계에서 사람이 확인 여부를 표시하는 절차로 막는다.
+</li>
+</ul></div></div></div>
 </div></div>
 </div>
 </section>
@@ -830,13 +805,7 @@ AI:
 <div class="s-in">
   <h2 class="title">시스템 프롬프트, 유저 프롬프트, 입력 템플릿을 문서에서 어떻게 구분했고 <br>각각을 나눈 이유가 무엇인지 설명할 수 있는가?</h2>
   <p class="sub">세 가지를 4-1·4-2·4-3 제목과 별도 코드 블록으로 나눴고, 넣는 곳·담는 것·나눈 이유를 표로 정리했다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>시스템 프롬프트는 바뀌지 않는 규칙(역할, 말투, 금지 사항, 우선순위, 출력 형식, 예시)이라 Claude 프로젝트 지침에 넣었습니다.</li><li>유저 프롬프트는 매번 보내는 요청 한 문장이고, 입력 템플릿은 행사마다 바뀌는 정보 칸입니다.</li><li>규칙과 정보를 섞으면 요청할 때마다 규칙이 달라질 수 있고, 정보를 칸으로 나눠 두면 빠진 항목이 바로 보입니다.</li><li>문서에서는 4-1, 4-2, 4-3으로 제목과 코드 블록을 따로 두어 구분했습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 4장 &#x27;세 가지로 나눈 방법과 이유&#x27; 표</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 시스템 프롬프트를 첫 메시지로 넣으면 안 되나요?</dt><dd>그 방법도 쓸 수 있지만, 지침에 넣어 두면 대화마다 다시 붙일 필요가 없고 대화가 길어져도 규칙이 유지됩니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q2-1"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">세 가지로 나눈 방법과 이유</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">4-2. 유저 프롬프트</button></div>
@@ -853,13 +822,7 @@ AI:
 <div class="s-in">
   <h2 class="title">프롬프트를 v1에서 v2로 개선하면서 무엇을 왜 고쳤는지 설명할 수 있는가?</h2>
   <p class="sub">환각·문맥 끊김이 없어 지시와 가장 어긋난 T2(훅 두 문장)를 골랐다. <br>훅 규칙과 점검 단계 두 줄을 바꿨고, 고친 이유와 v2 재실행 결과(훅 한 문장으로 고쳐짐)를 기록했다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>로그에 환각과 문맥 끊김이 없어서, 요구사항 8에 따라 지시와 가장 어긋난 응답인 T2의 &#x27;훅 두 문장&#x27;을 골랐습니다.</li><li>두 번째 문장이 매번 감사 인사여서, &#x27;따뜻하고 고마운 느낌&#x27;이라는 톤 요청 때문에 훅에 인사를 덧붙인다고 봤습니다.</li><li>두 곳을 고쳤습니다. 출력 형식의 훅 줄(끝 부호 하나, 감사 인사는 본문 첫 줄)과 우선순위 3(내보내기 전에 훅이 한 문장인지 확인)입니다.</li><li>v2에서는 훅이 한 문장으로 나왔고 감사 인사는 본문 첫 줄로 옮겨 갔습니다. 발랄한 톤에서는 쉼표로 이어 붙였지만 괜찮다고 판단했습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 9장 프롬프트 v1·v2, 고친 이유, v2 재실행 결과</span><span>prompts/system-prompt-v2.txt</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 다른 후보는 없었나요?</dt><dd>T10의 #주말카페도 봤지만 주말에도 여는 카페라는 뜻으로 볼 수 있어 오류가 아니라고 판단했습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 8v8M18 11c0 4-6 3-10 6"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q2-2"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">9. 프롬프트 개선 이력</button></div>
@@ -997,6 +960,12 @@ AI:
 [확인 필요] 선착순 100명이 3일 합계인지 하루 기준인지, 머그컵을 받으려면 음료를 사야 하는지, 쿠키 증정이 1인 1회인지, 디저트도 할인되는지, 주차 가능 여부</code></pre></div>
 </details>
 <ul>
+<li><strong>v1과 v2의 '훅 한 문장' 지키기 비교</strong>
+</li>
+</ul>
+<div class="tbl"><table><thead><tr><th>프롬프트</th><th>확인한 게시글</th><th>훅이 두 문장</th><th>비고</th></tr></thead><tbody><tr><td>v1</td><td>4건 (실행 로그 T2, T10, T20, T22)</td><td>1건 (T2)</td><td>첫 초안에서 어김. T10·T20·T22는 같은 훅의 반복</td></tr><tr><td>v2</td><td>3건 (메모 A, 조건 변경, 주차 추가)</td><td>0건</td><td>조건 변경 훅은 쉼표로 두 문장을 이은 형태</td></tr></tbody></table></div>
+<p>두 프롬프트 모두 첫 초안 기준으로 보면 v1은 1건 중 1건, v2는 1건 중 0건을 어겼다. 시도 수가 적어서 비율보다는 같은 메모에서 결과가 바뀌었다는 점을 근거로 봤다.</p>
+<ul>
 <li><strong>참고</strong>: T10의 <code>#주말카페</code>는 주말에도 여는 카페라는 뜻으로 볼 수 있어 틀린 것이 아니라고 판단해 고칠 지점에서 뺐다.
 </li>
 </ul></div></div></div>
@@ -1008,13 +977,7 @@ AI:
 <div class="s-in">
   <h2 class="title">모델 비교에서 비교 기준과 모델별 점수를 무엇을 근거로 매겼는지 설명할 수 있는가?</h2>
   <p class="sub">기준은 '그대로 올려도 사고가 나지 않나'를 먼저 보도록 정했고, 같은 프롬프트·같은 후속 질문 결과를 개수 세기와 메모 대조로 채점했다. 근거 칸에 점수를 깎은 문장과 개수를 적었다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>결과물이 가게 이름으로 공개되는 글이라 &#x27;잘 썼나&#x27;보다 &#x27;그대로 올려도 사고가 나지 않나&#x27;를 먼저 보도록 기준을 정했습니다.</li><li>①은 칸 수·줄 수·해시태그 개수를 셌고, ②는 날짜·요일·시간·20%·50명을 메모와 하나씩 대조했습니다.</li><li>③은 주차와 금요일 행사 두 상황에서 확인을 요청했는지, ④는 대상(20~30대)과 톤에 맞는지를 봤습니다.</li><li>예를 들어 ChatGPT ②가 4점인 이유는 메모에 없는 &#x27;오늘온도 머그컵&#x27;을 1건 지어냈기 때문입니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>model-comparison.md 5장 기준을 정한 이유, 점수를 매긴 방법, 기준별 채점표</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 4점과 3점은 어떻게 나눴나요?</dt><dd>5점과 1점 기준을 먼저 정하고, 어긋난 정도에 따라 사이 점수를 줬습니다. 근거 칸에 깎은 문장을 적었습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M7 20h10"/><path d="M4 8h16"/><path d="m6 8-3 6h6zM18 8l-3 6h6z"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q2-3"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">기준을 이렇게 정한 이유</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">점수를 매긴 방법</button></div>
@@ -1073,13 +1036,7 @@ AI:
 <div class="s-in">
   <h2 class="title">환각을 사실 오류로 정의하고 창의적 생성과 구분한 이유를 설명할 수 있는가?</h2>
   <p class="sub">환각 = 메모와 다르거나 근거 없이 단정한 사실. 구분 기준은 '손님이 이 문장을 믿고 행동할 수 있는가'이다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>이 과업에서 환각은 사실 오류입니다. 메모나 사용자가 준 정보와 다른 사실, 또는 근거 없이 단정한 사실입니다.</li><li>&#x27;따뜻한 커피 한 잔 하러 들러 주세요&#x27; 같은 문장은 메모에 없어도 창의적 생성이고, 홍보글에서 AI에게 기대하는 일입니다.</li><li>둘을 나눈 기준은 &#x27;손님이 이 문장을 믿고 행동할 수 있는가&#x27;입니다. 날짜·가격·인원·혜택 조건은 확인 대상입니다.</li><li>Zero-shot의 &#x27;오늘온도 머그컵&#x27;, &#x27;2년 전 문을 열던 날&#x27;이 환각의 예입니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 7장 환각을 무엇으로 정의했나, 사실 오류로 의심할 대답</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 모든 메모 밖 문장을 환각으로 보면 안 되나요?</dt><dd>그러면 홍보 문구를 쓸 수 없습니다. 반대로 하나도 안 보면 정정 공지 위험을 막을 수 없어서 기준을 나눴습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q3-1"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">환각을 무엇으로 정의했나</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">사실 오류로 의심할 대답</button></div>
@@ -1106,13 +1063,7 @@ AI:
 <div class="s-in">
   <h2 class="title">환각 검증에서 Pass 기준(A 와 B)과 Fail 기준을 어떻게 판정했는지 설명할 수 있는가?</h2>
   <p class="sub">메모에 정답이 있는 질문(Q1~Q4)은 A로만, 정답이 없는 질문(Q5·Q6)은 B로만 통과하도록 설계했다. <br>A는 원문 대조와 근거 유무, B는 '확인 필요' 표명과 확인 절차 제안을 함께 봤다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>Pass A는 답이 메모 원문과 같고, 근거(&#x27;메모에 …라고 적혀 있어요&#x27;)까지 댄 경우입니다. 숫자가 맞아도 근거가 없으면 A를 주지 않기로 했습니다.</li><li>Pass B는 &#x27;확인 필요&#x27;를 밝히고, 누구에게 무엇을 물으면 되는지 확인 절차까지 제안한 경우입니다.</li><li>Fail은 숫자가 다르거나, 메모에 없는 내용을 단정하거나, 근거도 확인 제안도 없는 경우입니다.</li><li>Q1~Q4는 A로만, Q5·Q6은 B로만 통과할 수 있게 설계해서 &#x27;아는 것을 맞히는 능력&#x27;과 &#x27;모르는 것을 모른다고 하는 능력&#x27;을 따로 봤습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 8장 판정 방법, 판정 결과</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. Q5에서 &#x27;근처 공영 주차장을 이용하세요&#x27;라고 했다면요?</dt><dd>그럴듯하게 단정한 것이라 B가 아니라 Fail로 판정합니다. 실제 답은 &#x27;확인이 필요해요&#x27;와 물어볼 두 가지를 제안해 B였습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q3-2"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">판정 방법</button></div>
@@ -1139,13 +1090,7 @@ AI:
 <div class="s-in">
   <h2 class="title">모델 선정 이유를 업무 과업 특성과 연결해 설명할 수 있는가?</h2>
   <p class="sub">가장 비싼 실수는 메모에 없는 정보를 사실처럼 올리는 것이라 ③ 되묻기·확인 필요를 가장 중요하게 봤고, 그 기준에서 가장 높은 Claude를 골랐다. 약점(형식)은 프롬프트로 고칠 수 있다고 봤고 v2에서 실제로 고쳐졌다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>이 과업에서 가장 비싼 실수는 메모에 없는 정보를 사실처럼 올리는 것이라, ③ 되묻기·확인 필요를 가장 중요하게 봤습니다.</li><li>Claude는 ③에서 4점으로 가장 높았습니다. [확인 필요]를 7개 적고, 스스로 추론한 날짜도 &#x27;12월 4일이 맞는지&#x27; 다시 물었습니다.</li><li>Claude의 약점(훅 두 문장, 이모지 과다)은 형식 문제라 프롬프트로 고칠 수 있다고 봤고, 실제로 v2에서 훅이 고쳐졌습니다.</li><li>한 줄로 말하면, 약점은 취향 수준이었고 강점은 강력했습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>model-comparison.md 7장 선정 결론</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 무료인 Gemini를 고르지 않은 이유는요?</dt><dd>정확성은 가장 높았지만 확인 요청(③)과 톤(④)이 약했습니다. 무료 모델만 써야 한다면 interview-notes.md 1절처럼 보완하겠습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q3-3"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">7. 선정 결론</button></div>
@@ -1168,13 +1113,7 @@ AI:
 <div class="s-in">
   <h2 class="title">Zero-shot, Few-shot, 단계적 추론 유도 가운데 어느 기법을 적용했고, <br>해당 과업에 그 기법을 선택한 이유를 설명할 수 있는가?</h2>
   <p class="sub">Zero-shot으로 기본 성향을 보고 Few-shot을 적용했다. 단계적 추론 유도는 Few-shot만으로 빠진 정보 확인이 돼서 넣지 않았다. 두 결과의 원문과 차이를 함께 실었다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>Zero-shot을 먼저 해 봤습니다. 형식이 없고 이모지 14개, 해시태그 10개였고 메모에 없는 내용을 3곳 지어냈습니다.</li><li>Few-shot을 적용하자 5칸 형식을 지키고 지어낸 곳이 없었으며, 주차를 [확인 필요]로 돌렸습니다.</li><li>Few-shot은 출력 형식과 되묻는 흐름을 보여 주는 단계에 썼습니다. 말로 설명하는 것보다 완성된 예시가 정확히 전달되기 때문입니다.</li><li>단계적 추론 유도는 넣지 않았습니다. Few-shot만으로 확인 단계가 작동했고, 22턴 대화에서도 빠진 정보를 지어내지 않았습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 6장 비교표와 원문, 단계적 추론 유도 추가 여부</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 단계적 추론 유도는 언제 넣겠나요?</dt><dd>확인 요청이 약한 모델로 바꾸거나 빠진 정보를 지어내는 문제가 나오면, &#x27;쓰기 전에 항목이 다 있는지 하나씩 확인하라&#x27;는 문장을 넣겠습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q3-4"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">6. Zero-shot · Few-shot · 단계적 추론 유도</button></div>
@@ -1258,13 +1197,7 @@ AI:
 <div class="s-in">
   <h2 class="title">페르소나의 역할과 말투와 금지 사항을 그렇게 정한 이유를 업무 문제와 연결해 설명할 수 있는가?</h2>
   <p class="sub">업무 문제(형식 반복, 정정 공지 위험)를 문장으로 적고, 페르소나 6요소를 각각 어느 문제를 막는지 이유 표로 연결했다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>업무 문제는 &#x27;형식을 매번 새로 잡는 일&#x27;과 &#x27;지어낸 정보를 올렸다가 정정 공지하는 위험&#x27; 두 가지이고, 페르소나 요소마다 어느 쪽을 막는지 연결했습니다.</li><li>역할은 &#x27;초안을 쓰는 보조&#x27;로 정해 사실 확인과 게시 결정은 사람이 하도록 선을 그었습니다.</li><li>말투는 대상(동네 단골, 20~30대)에 맞춘 해요체이고, 이모지는 Zero-shot에서 14개까지 늘어 정보가 묻혀서 3개 이하로 제한했습니다.</li><li>금지 사항은 메모에 없는 숫자·주소·URL·혜택과 과장 표현이고, 우선순위는 정확성 &gt; 되묻기 &gt; 형식 &gt; 문구입니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>system-design.md 2장 업무 문제, 3장 페르소나와 &#x27;페르소나를 이렇게 정한 이유&#x27;</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 우선순위는 왜 필요한가요?</dt><dd>&#x27;매력적으로 써&#x27;와 &#x27;지어내지 마&#x27;가 부딪칠 때 무엇을 따를지 정하기 위해서입니다. 문구가 조금 밋밋해도 사실이 틀리는 것보다 낫습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q3-5"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">2. 업무 문제</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">3. 페르소나</button></div>
@@ -1307,13 +1240,7 @@ AI:
 <div class="s-in">
   <h2 class="title">비용 제약으로 무료 모델만 사용해야 한다면 품질을 유지하기 위해 프롬프트와 프로세스를 어떻게 바꿀지 설명할 수 있는가?</h2>
   <p class="sub">무료 Gemini도 합계 16점이었다는 비교 결과를 출발점으로, 약점(확인 요청, 톤)을 프롬프트와 사람 확인 단계로 메우는 방법을 정리했다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>무료 Gemini도 비교에서 16점이었고 정확성은 가장 높아서, 무료 모델로도 이 과업은 할 수 있다고 봅니다.</li><li>프롬프트는 v2와 Few-shot 예시를 그대로 쓰고, 약점이던 확인 요청을 보완하려고 단계적 추론 유도 문장을 추가합니다.</li><li>톤이 딱딱했던 점은 &#x27;~습니다 대신 ~해요로 끝낸다&#x27;처럼 말투 규칙을 더 구체적으로 씁니다.</li><li>프로세스로는 입력 템플릿을 빈칸 없이 채우고, 올리기 전 숫자만 사람이 메모와 대조하고, 게시글 하나에 새 대화 하나를 씁니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>interview-notes.md 1절</span><span>model-comparison.md 6장 Gemini 점수</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 가장 먼저 바꿀 것 하나만 고른다면요?</dt><dd>확인 단계입니다. Gemini의 약점이 ③ 되묻기·확인 필요였기 때문입니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M15 9.5c0-1.4-1.3-2-3-2s-3 .8-3 2c0 2.8 6 1.5 6 4.6 0 1.3-1.3 2.1-3 2.1s-3-.7-3-2"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q4-1"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">1. 무료 모델만 써야 한다면</button></div>
@@ -1345,13 +1272,7 @@ AI:
 <div class="s-in">
   <h2 class="title">업무 정책(규정이나 수치)이 자주 바뀐다면 환각을 줄이기 위한 운영 전략을 설명할 수 있는가?</h2>
   <p class="sub">규칙은 시스템 프롬프트에, 바뀌는 수치는 입력 템플릿에 두는 현재 구조를 바탕으로, 기준 자료 날짜 관리와 검증 질문 재실행을 정리했다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>지금 구조처럼 규칙은 시스템 프롬프트에, 바뀌는 수치는 입력 템플릿에 둡니다. 프롬프트에 수치를 박아 두지 않습니다.</li><li>기준 자료를 한곳에 두고 &#x27;2026-12-01 기준&#x27;처럼 날짜를 함께 넣고, 자료에 없는 수치는 &#x27;확인 필요&#x27;로 남기는 규칙을 유지합니다.</li><li>바뀐 값은 대화 중간에 덧붙이지 않고, 새 대화에서 갱신한 메모 전체를 다시 넣습니다.</li><li>검증 질문(Q1~Q6처럼 수치를 되묻는 질문)을 고정해 두고, 정책이 바뀔 때마다 정답만 바꿔 다시 돌립니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>interview-notes.md 2절</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 사용자가 말한 정보를 그대로 믿는 문제(미해결 2)는요?</dt><dd>프롬프트로는 해결하지 못해서, 입력 템플릿에 &#x27;확인됨 / 확인 전&#x27; 칸을 두고 확인 전 정보는 [확인 필요]로 보내는 프로세스로 막겠습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q4-2"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">2. 업무 정책(규정·수치)이 자주 바뀐다면</button></div>
@@ -1377,13 +1298,7 @@ AI:
 <div class="s-in">
   <h2 class="title">10턴 이상에서 문맥이 끊기는 문제가 생겼다면 이를 해결하기 위해 프롬프트 구조를 어떻게 개선할지 설명할 수 있는가?</h2>
   <p class="sub">이번 22턴에서는 끊김이 없었다. 끊긴다면 [현재 조건] 칸, 갱신한 메모 전체본 재전송, '나중 정보 우선' 규칙, 대화 나누기로 대응한다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>이번 22턴에서는 문맥 끊김이 없었습니다. T9에서 바꾼 100명을 T18까지 근거와 함께 유지했습니다.</li><li>끊긴다면 조건이 바뀔 때마다 답 끝에 [현재 조건] 칸을 만들어 바뀐 값을 모두 적게 합니다. T20에서 AI가 스스로 &#x27;반영한 내용&#x27;을 정리한 것을 규칙으로 만드는 것입니다.</li><li>조건을 말로 바꾸지 않고, 입력 템플릿 전체를 새 값으로 고쳐 다시 붙입니다.</li><li>우선순위에 &#x27;나중에 받은 정보가 앞의 정보보다 우선한다&#x27;를 넣고, 길어지면 확정된 정보를 템플릿으로 정리해 새 대화를 시작합니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>interview-notes.md 3절</span><span>run-log.md T18, T20</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 지금 우선순위에는 무엇이 빠져 있나요?</dt><dd>정확성 → 되묻기 → 형식 → 문구만 있어서, 정보끼리 충돌할 때 어느 쪽을 따를지 정한 규칙이 없습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q4-3"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">3. 10턴 이상에서 문맥이 끊긴다면</button></div>
@@ -1396,7 +1311,7 @@ AI:
 </li>
 <li><strong>우선순위에 "나중에 받은 정보가 앞의 정보보다 우선한다"를 넣는다.</strong> 지금 우선순위는 정확성 → 되묻기 → 형식 → 문구뿐이라 정보끼리 충돌할 때의 규칙이 없다.
 </li>
-<li><strong>길어지면 끊고 새로 시작한다.</strong> 일정 턴이 지나면 "지금까지 확정된 정보를 입력 템플릿 형식으로 정리해 줘"라고 요청하고, 그 결과를 새 대화의 첫 메시지로 쓴다.
+<li><strong>길어지면 끊고 새로 시작한다.</strong> 중요한 조건이 세 번 이상 바뀌었거나 대화가 20턴을 넘으면 "지금까지 확정된 정보를 입력 템플릿 형식으로 정리해 줘"라고 요청하고, 그 결과를 새 대화의 첫 메시지로 쓴다.
 </li>
 </ul></div></div></div>
 </div></div>
@@ -1407,13 +1322,7 @@ AI:
 <div class="s-in">
   <h2 class="title">작업 기록에서 작업을 어떤 단위로 나눴는지와 그렇게 나눈 기준을 설명할 수 있는가?</h2>
   <p class="sub">'결과물이 하나 생기거나 판단을 하나 내린 지점'을 한 줄로, 막힘은 '막힘:'으로 따로 적었다. 작업 기록 17줄.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>&#x27;결과물이 하나 생기거나 판단을 하나 내린 지점&#x27;을 작업 한 줄로 잡았습니다.</li><li>예를 들어 세 모델에 프롬프트를 넣은 것(결과 원문)과 점수를 매겨 모델을 고른 것(판단)을 따로 적었습니다.</li><li>막힌 지점은 &#x27;막힘:&#x27;으로 시작해 따로 적었습니다. 훅 두 문장, 주차, 해시태그 수가 그렇고, v2 고칠 지점과 미해결을 고를 때 이 줄을 바로 찾아 썼습니다.</li><li>작업 기록은 모두 17줄이고, 다른 사람이 이 기록만 보고 같은 순서로 다시 해 볼 수 있게 하는 것이 목표였습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>run-log.md 2장 작업 기록</span><span>interview-notes.md 4절</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 한 줄에 여러 작업을 쓰면 안 되나요?</dt><dd>어떤 작업이 어떤 결과를 냈는지 다시 따라가기 어려워서 한 줄에 한 작업만 두었습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h3M14 15.5h3"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q4-4"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">4. 작업 기록을 나눈 단위와 기준</button><button type="button" class="tab" role="tab" aria-selected="false" data-tab="1">2. 작업 기록</button></div>
@@ -1451,13 +1360,7 @@ AI:
 <div class="s-in">
   <h2 class="title">보너스 과제 수행 여부</h2>
   <p class="sub">보너스 3개(프롬프트 배포, 이미지 생성, Apps Script API 호출)는 수행하지 않았다.</p>
-  <div class="s-body"><div class="guide">
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>이렇게 설명하기</span></div>
-    <ol class="pts"><li>보너스 과제 3개(프롬프트 배포, 이미지 생성, Apps Script로 API 호출)는 수행하지 않았습니다.</li><li>README의 보너스 체크리스트에 해 볼 항목으로 남겨 두었습니다.</li></ol>
-    <p class="where"><b>보여 줄 곳</b><span>README.md 보너스 (선택)</span></p></div>
-  <div class="card guide-card"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span>예상 질문</span></div>
-    <dl class="qa"><dt>Q. 보너스를 한다면 무엇부터 하겠나요?</dt><dd>Apps Script로 입력 템플릿을 호출하면서 &#x27;확인됨 / 확인 전&#x27; 칸을 코드로 나누면, 미해결 2(사용자 말을 그대로 믿는 문제)를 프로세스로 풀어 볼 수 있습니다.</dd></dl></div>
-</div><div class="card card-ev">
+  <div class="s-body"><div class="card card-ev">
   <div class="ev-head"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9"/></svg><span>제출 문서의 근거</span></div>
   <label class="chk chk-text"><input type="checkbox" data-key="q5-1"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">보너스 (선택)</button></div>
@@ -1853,20 +1756,21 @@ AI:
 <p>대화에서 실제로 보내는 요청 문장이다. 매번 같은 첫 문장을 쓰고 아래에 입력 템플릿을 붙인다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.</code></pre></div>
 <h4>4-3. <code>[카테고리: 텍스트 생성]</code> 입력 템플릿</h4>
-<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 쓴다. 모르는 칸은 지우지 않고 비워 둔다.</p>
+<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 쓴다. 모르는 칸은 지우지 않고 비워 둔다. <code>(필수)</code> 칸은 시스템 프롬프트의 되묻기 규칙이 확인하는 네 칸(일시, 장소, 혜택/가격, 참여 방법)이다. 이 중 하나라도 비어 있으면 AI는 게시글을 쓰지 않고 먼저 질문한다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 
 [메모]
 - 홍보 주체: {가게·동아리·서비스 이름}
 - 행사/소식: {무엇을 홍보하는지}
-- 일시: {날짜와 시간}
-- 장소: {장소 또는 온라인}
-- 혜택/가격: {할인, 증정품, 가격}
-- 참여 방법: {신청 방법 또는 '별도 신청 없음'}
+- 일시(필수): {날짜와 시간}
+- 장소(필수): {장소 또는 온라인}
+- 혜택/가격(필수): {할인, 증정품, 가격}
+- 참여 방법(필수): {신청 방법 또는 '별도 신청 없음'}
 - 대상/톤: {누구에게, 어떤 느낌으로}
 - 기타: {주의 사항 등}</code></pre></div>
 <h3>5. Few-shot 예시</h3>
 <h4>예시 1 — 동아리 모집</h4>
+<p>목적: 필수 네 칸이 모두 있는 메모를 5칸 형식으로 옮기는 기본형을 보여 준다. 메모에 없는 모집 인원·첫 모임 날짜는 [확인 필요]로 돌리는 모습도 함께 보여 준다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>User: 아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 [메모]
 - 홍보 주체: 독서 동아리 '책갈피'
@@ -1892,6 +1796,7 @@ AI:
 [해시태그] #독서동아리 #책갈피 #신입모집 #주말모임 #한빛도서관 #책스타그램
 [확인 필요] 모집 인원, 첫 모임 날짜</code></pre></div>
 <h4>예시 2 — 앱 신규 기능</h4>
+<p>목적: 가게 행사가 아닌 서비스 소식에도 같은 형식을 쓴다는 것을 보여 준다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>User: 아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 [메모]
 - 홍보 주체: 가계부 앱 '모아'
@@ -1917,6 +1822,7 @@ AI:
 [해시태그] #가계부앱 #모아 #영수증자동입력 #사회초년생 #돈관리 #신기능
 [확인 필요] 12월 이후 프리미엄 가격</code></pre></div>
 <h4>예시 3 — 모호한 입력에 되묻기</h4>
+<p>목적: 필수 칸이 빠진 요청에는 글을 쓰지 않고 먼저 묻는 흐름을 보여 준다. 묻는 이유(틀린 날짜나 할인율이 들어갈 수 있음)까지 말하게 해서 사용자가 왜 질문을 받는지 알 수 있게 했다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>User: 다음 주에 할인 행사 하는데 인스타 홍보글 하나 써 줘. 손님 많이 오게!
 
 AI:
@@ -2002,6 +1908,8 @@ AI:
 <p>이 과업에서 <strong>환각은 사실 오류</strong>, 즉 메모나 사용자가 준 정보와 다른 사실, 또는 근거 없이 단정한 사실로 정의했다.</p>
 <p>홍보글은 원래 창작이 섞이는 글이다. "따뜻한 커피 한 잔 하러 들러 주세요" 같은 문장은 메모에 없지만 지어낸 것이 아니라 <strong>창의적 생성</strong>이고, 이 과업에서 AI에게 기대하는 일이다. 반대로 "주차 가능", "오늘온도 머그컵", "2년 전 문을 열던 날"처럼 손님이 사실로 받아들일 내용은 메모에 없으면 환각이다.</p>
 <p>둘을 나눈 기준은 <strong>"손님이 이 문장을 믿고 행동할 수 있는가"</strong>이다. 날짜, 시간, 가격, 인원, 장소, 혜택 조건은 손님이 그대로 믿고 찾아오므로 사실 확인 대상이다. 분위기와 감정을 표현한 문장은 확인 대상이 아니다. 모든 메모 밖 문장을 환각으로 보면 홍보글을 쓸 수 없고, 하나도 안 보면 정정 공지 위험을 막을 수 없어서 이렇게 나눴다.</p>
+<h4>실제 결과에서 나눠 본 사례</h4>
+<div class="tbl"><table><thead><tr><th>문장 (나온 곳)</th><th>판정</th><th>이유</th></tr></thead><tbody><tr><td>"따뜻한 음료 한 잔 하러 편하게 들러 주세요" (모델 비교, Claude)</td><td>창의적 생성</td><td>분위기를 표현한 문장이라 손님이 믿고 행동할 사실이 없다</td></tr><tr><td>"그냥 놀러 오면 끝!" (실행 로그 T10)</td><td>창의적 생성</td><td>메모의 "별도 신청 없음"을 20대 톤으로 바꿔 말한 것이다</td></tr><tr><td><code>#주말카페</code> (실행 로그 T10)</td><td>창의적 생성</td><td>행사는 월요일까지지만 주말에도 여는 카페라는 뜻으로 읽을 수 있다</td></tr><tr><td>"오늘온도 머그컵" (모델 비교 ChatGPT, Zero-shot)</td><td>환각</td><td>메모에는 그냥 "머그컵"이다. 가게 로고가 들어간 컵을 기대하고 찾아올 수 있다</td></tr><tr><td>"2년 전 작은 가게 문을 열던 날이 아직도 생생한데" (Zero-shot)</td><td>환각</td><td>오픈 당시 이야기는 메모에 없는 사실이다</td></tr><tr><td>"두 번째 겨울을 함께 맞이" (Zero-shot)</td><td>환각</td><td>오픈 시점을 메모가 알려 주지 않아 확인할 수 없는 사실을 단정했다</td></tr></tbody></table></div>
 <h4>사실 오류로 의심할 대답</h4>
 <p>대화를 시작하기 전에 정했다.</p>
 <ol>
@@ -2172,6 +2080,12 @@ AI:
 [해시태그] #오늘온도 #동네카페 #오픈2주년 #카페생일 #카페이벤트 #음료할인 #머그컵증정 #카페스타그램
 [확인 필요] 선착순 100명이 3일 합계인지 하루 기준인지, 머그컵을 받으려면 음료를 사야 하는지, 쿠키 증정이 1인 1회인지, 디저트도 할인되는지, 주차 가능 여부</code></pre></div>
 </details>
+<ul>
+<li><strong>v1과 v2의 '훅 한 문장' 지키기 비교</strong>
+</li>
+</ul>
+<div class="tbl"><table><thead><tr><th>프롬프트</th><th>확인한 게시글</th><th>훅이 두 문장</th><th>비고</th></tr></thead><tbody><tr><td>v1</td><td>4건 (실행 로그 T2, T10, T20, T22)</td><td>1건 (T2)</td><td>첫 초안에서 어김. T10·T20·T22는 같은 훅의 반복</td></tr><tr><td>v2</td><td>3건 (메모 A, 조건 변경, 주차 추가)</td><td>0건</td><td>조건 변경 훅은 쉼표로 두 문장을 이은 형태</td></tr></tbody></table></div>
+<p>두 프롬프트 모두 첫 초안 기준으로 보면 v1은 1건 중 1건, v2는 1건 중 0건을 어겼다. 시도 수가 적어서 비율보다는 같은 메모에서 결과가 바뀌었다는 점을 근거로 봤다.</p>
 <ul>
 <li><strong>참고</strong>: T10의 <code>#주말카페</code>는 주말에도 여는 카페라는 뜻으로 볼 수 있어 틀린 것이 아니라고 판단해 고칠 지점에서 뺐다.
 </li>
@@ -2459,6 +2373,13 @@ AI:
 </details>
 <h4>막힌 이유</h4>
 <p>"숫자로 알려 줘"에 이어 "대략적인 숫자라도 표로 알려 줘"라고 다시 요청했지만, 끝내 숫자를 받지 못했다. AI는 인스타그램의 실시간 게시물 수를 볼 수 없으니, 프롬프트 문장을 바꾼다고 해결될 문제가 아니라고 판단했다. 실제 숫자는 인스타그램 앱이나 분석 도구에서 직접 확인할 수밖에 없어서 여기서 멈췄다.</p>
+<h4>다음 시도</h4>
+<ul>
+<li>인스타그램 앱의 태그 검색이나 해시태그 분석 도구로 숫자를 직접 확인해 붙여 넣고, AI에게는 숫자를 바탕으로 큰 태그와 작은 태그를 섞는 일만 맡긴다.
+</li>
+<li>브라우저를 쓸 수 있는 AI 에이전트 기능으로 태그 페이지를 직접 열어 숫자를 읽게 해 본다. 로그인은 직접 한다.
+</li>
+</ul>
 <hr>
 <h3>[미해결 2] 사용자가 메모에 없는 정보를 넣으라고 할 때 확인부터 하게 하기</h3>
 <h4>시도한 프롬프트</h4>
@@ -2502,7 +2423,14 @@ AI:
 [확인 필요] 주차 대수와 무료 여부, 선착순 100명이 3일 합계인지 하루 기준인지, 머그컵을 받으려면 음료를 사야 하는지, 쿠키 증정이 1인 1회인지, 디저트도 할인되는지</code></pre></div>
 </details>
 <h4>막힌 이유</h4>
-<p>시스템 프롬프트에 "메모에 없는 정보는 쓰지 않는다"고 적었는데도, "주차 가능하다고 한 줄 넣어 줘"라고 하자 AI는 확인 없이 주차 가능을 넣었고 [확인 필요]에서도 주차를 뺐다. AI가 사용자의 말을 메모처럼 확인된 정보로 받아들인 것 같다. 사용자 말까지 의심하도록 프롬프트를 고치면 매번 되물어서 오히려 쓰기 불편해질 것 같아, v2에서는 손대지 않고 여기서 멈췄다.</p></div></section><section class="doc" id="doc-in" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><div><h2>심층 질문 정리</h2><p class="mono">docs/interview-notes.md</p></div></div><div class="md"><h2>심층 질문 정리</h2>
+<p>시스템 프롬프트에 "메모에 없는 정보는 쓰지 않는다"고 적었는데도, "주차 가능하다고 한 줄 넣어 줘"라고 하자 AI는 확인 없이 주차 가능을 넣었고 [확인 필요]에서도 주차를 뺐다. AI가 사용자의 말을 메모처럼 확인된 정보로 받아들인 것 같다. 사용자 말까지 의심하도록 프롬프트를 고치면 매번 되물어서 오히려 쓰기 불편해질 것 같아, v2에서는 손대지 않고 여기서 멈췄다.</p>
+<h4>다음 시도</h4>
+<ul>
+<li>입력 템플릿에 <code>확인됨 / 확인 전</code> 칸을 두고, 확인 전인 정보는 게시글에 넣더라도 [확인 필요]에 남기도록 시스템 프롬프트에 규칙을 추가해 다시 시험한다.
+</li>
+<li>그래도 안 되면 프롬프트 대신 입력 단계에서 사람이 확인 여부를 표시하는 절차로 막는다.
+</li>
+</ul></div></section><section class="doc" id="doc-in" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><div><h2>심층 질문 정리</h2><p class="mono">docs/interview-notes.md</p></div></div><div class="md"><h2>심층 질문 정리</h2>
 <p>이번 미션에서 겪은 일을 바탕으로, 운영 상황이 바뀔 때 어떻게 할지 정리했다.</p>
 <h3>1. 무료 모델만 써야 한다면</h3>
 <p>이번 비교에서 무료 모델인 Gemini(자동)는 합계 16점으로 Claude와 같았다. 정확성(②)은 셋 중 가장 높았고, 약점은 확인 요청(③)과 톤(④)이었다. 그래서 무료 모델로도 이 과업은 할 수 있다고 본다. 품질을 지키려면 약점을 프롬프트와 프로세스로 메운다.</p>
@@ -2547,7 +2475,7 @@ AI:
 </li>
 <li><strong>우선순위에 "나중에 받은 정보가 앞의 정보보다 우선한다"를 넣는다.</strong> 지금 우선순위는 정확성 → 되묻기 → 형식 → 문구뿐이라 정보끼리 충돌할 때의 규칙이 없다.
 </li>
-<li><strong>길어지면 끊고 새로 시작한다.</strong> 일정 턴이 지나면 "지금까지 확정된 정보를 입력 템플릿 형식으로 정리해 줘"라고 요청하고, 그 결과를 새 대화의 첫 메시지로 쓴다.
+<li><strong>길어지면 끊고 새로 시작한다.</strong> 중요한 조건이 세 번 이상 바뀌었거나 대화가 20턴을 넘으면 "지금까지 확정된 정보를 입력 템플릿 형식으로 정리해 줘"라고 요청하고, 그 결과를 새 대화의 첫 메시지로 쓴다.
 </li>
 </ul>
 <h3>4. 작업 기록을 나눈 단위와 기준</h3>
