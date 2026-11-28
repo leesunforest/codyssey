@@ -34,15 +34,23 @@ button{font:inherit;color:inherit}
 .card-h{display:flex;align-items:center;gap:14px;color:var(--title);font-weight:600;font-size:clamp(20px,1.6vw,24px);line-height:1.35;letter-spacing:-.015em}
 .card-link{display:block;text-align:left;cursor:pointer;width:100%;transition:border-color .15s}
 .card-link:hover,.card-link:focus-visible{border-color:var(--title);outline:none}
-.grid-feature{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px}
-.card-big{display:flex;flex-direction:column;align-items:flex-start}
-.eyebrow{margin:36px 0 0!important;color:var(--title)!important;font-weight:600;font-size:18px}
+.grid-feature{display:flex;flex-direction:column;gap:20px}
+.rows{display:flex;flex-direction:column;gap:12px}
+.card-row{display:grid;grid-template-columns:minmax(240px,320px) minmax(0,1fr) auto;align-items:center;gap:12px 32px;padding:24px clamp(24px,2.4vw,40px)}
+.card-row-3{grid-template-columns:minmax(220px,280px) minmax(0,1fr) minmax(0,auto) auto}
+.card-row p{margin:0}
+.card-row .mono{white-space:nowrap}
+.go{display:grid;place-items:center;color:var(--title)}
+.card-row:hover .go{transform:translateX(3px)}
+.card-big{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.big-l{display:flex;gap:28px;align-items:flex-start}
+.big-r{display:flex;flex-direction:column;align-items:flex-start;gap:20px}
+.big-r p{margin:0}
+.eyebrow{margin:0!important;color:var(--title)!important;font-weight:600;font-size:18px}
 .big-h{margin:8px 0 0;color:var(--title);font-weight:600;font-size:clamp(24px,2vw,32px);line-height:1.38;letter-spacing:-.02em}
-.card-big>p:not(.eyebrow){margin-top:22px}
 .grid-small{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .grid-5{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:28px}
 .btn-line{margin-top:auto;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--title);background:var(--card);color:var(--title);font-weight:600;font-size:17px;padding:10px 18px;border-radius:0;cursor:pointer}
-.card-big .btn-line{margin-top:28px}
 .btn-line:hover{background:var(--title);color:#fff}
 .btn-line:hover .ic{color:#fff}
 
@@ -120,6 +128,7 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 .nav button:disabled{color:var(--line-2);cursor:default}
 .nav .cnt{display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--line);border-right:1px solid var(--line);color:var(--title);font-weight:600;font-size:16px;font-variant-numeric:tabular-nums;min-width:86px;justify-content:center}
 .nav svg{width:22px;height:22px}
+.nav .home{width:auto;display:flex;gap:8px;padding:0 18px;border-right:1px solid var(--line);font-weight:600;font-size:15px;letter-spacing:.02em}
 
 /* drawer */
 .drawer{position:fixed;inset:0;z-index:20;display:flex;justify-content:flex-end;background:rgba(0,0,0,.35)}
@@ -135,13 +144,20 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 .doc-head p{margin:4px 0 0}
 
 @media (max-width:1100px){
-  .grid-feature{grid-template-columns:1fr}
-  .grid-small{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .card-big{grid-template-columns:1fr}
+  .card-row-3{grid-template-columns:minmax(200px,260px) minmax(0,1fr) auto}
+  .card-row-3 .mono{grid-column:2}
+}
+@media (max-width:760px){
+  .card-row,.card-row-3{grid-template-columns:minmax(0,1fr) auto}
+  .card-row>p,.card-row-3 .mono{grid-column:1}
+  .card-row .go{grid-column:2;grid-row:1}
+  .card-row .mono{white-space:normal}
+  .big-l{flex-direction:column;gap:20px}
 }
 @media (max-width:640px){
   body{font-size:17px}
-  .grid-small{grid-template-columns:1fr}
-  .grid-feature,.grid-small,.grid-5,.grid-steps{gap:16px}
+  .grid-5,.grid-steps{gap:16px}
   .nav{left:16px;right:16px;justify-content:space-between}
   .nav .cnt{flex:1}
 }
@@ -157,23 +173,23 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
   <p class="sub">평가 항목 5개, 문항 20개를 차례로 넘기며 제출 문서의 해당 부분을 그대로 봅니다.</p>
   <div class="s-body"><div class="grid-feature">
   <div class="card card-big">
-    <svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-    <p class="eyebrow">선택한 업무 과업</p>
-    <h3 class="big-h">홍보 메모를 넣으면<br>인스타그램 게시글 초안</h3>
-    <p>선정 모델 Claude Opus 5.5 · 비교 Claude, GPT-5.6 Terra, Gemini(무료) · 실행 2026-11-28</p>
-    <button type="button" class="btn-line" data-goto="docs">제출 문서 보기 <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <div class="big-l"><svg class="ic ic-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+      <div><p class="eyebrow">선택한 업무 과업</p>
+      <h3 class="big-h">홍보 메모를 넣으면 인스타그램 게시글 초안을 만드는 일</h3></div></div>
+    <div class="big-r"><p>선정 모델 Claude Opus 5.5 · 비교 Claude, GPT-5.6 Terra, Gemini(무료) · 실행 2026-11-28</p>
+    <button type="button" class="btn-line" data-goto="docs">제출 문서 보기 <svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
-  <div class="grid-small"><button type="button" class="card card-link" data-goto="part1">
+  <div class="rows"><button type="button" class="card card-link card-row" data-goto="part1">
   <div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>기능 동작 검증</span></div>
-  <p>항목 1 · 문항 7개</p></button><button type="button" class="card card-link" data-goto="part2">
+  <p>항목 1 · 문항 7개</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row" data-goto="part2">
   <div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>동작 구조 설계</span></div>
-  <p>항목 2 · 문항 3개</p></button><button type="button" class="card card-link" data-goto="part3">
+  <p>항목 2 · 문항 3개</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row" data-goto="part3">
   <div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>핵심 기술 원리 적용</span></div>
-  <p>항목 3 · 문항 5개</p></button><button type="button" class="card card-link" data-goto="part4">
+  <p>항목 3 · 문항 5개</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row" data-goto="part4">
   <div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>심층 인터뷰</span></div>
-  <p>항목 4 · 문항 4개</p></button><button type="button" class="card card-link" data-goto="part5">
+  <p>항목 4 · 문항 4개</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row" data-goto="part5">
   <div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="16" height="11"/><path d="M3 9h18M12 9v11"/><path d="M12 9c-2-4-6-4-6-1.5S10 9 12 9c2 0 6 0 6-1.5S14 5 12 9"/></svg><span>보너스 문제 해결</span></div>
-  <p>항목 5 · 문항 1개</p></button><button type="button" class="card card-link" data-goto="summary"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span>판정 정리</span></div><p>항목별 판정 한눈에 보기</p></button></div>
+  <p>항목 5 · 문항 1개</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row" data-goto="summary"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg><span>판정 정리</span></div><p>항목별 판정 한눈에 보기</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div>
 </div></div>
 </div>
 </section>
@@ -182,7 +198,7 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
 <div class="s-in">
   <h2 class="title">제출 문서는 다섯 개이고<br>각 장의 근거는 여기서 옵니다</h2>
   <p class="sub">카드를 누르면 문서 원문이 열립니다. 각 장의 근거는 이 문서에서 해당 절을 그대로 가져왔습니다.</p>
-  <div class="s-body"><div class="grid-5"><button type="button" class="card card-link" data-doc="doc-mc"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span>모델 비교</span></div><p>3종을 같은 기준으로 비교하고 하나를 골랐습니다.</p><p class="mono">docs/model-comparison.md</p></button><button type="button" class="card card-link" data-doc="doc-sd"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>시스템 설계</span></div><p>페르소나, 프롬프트, Few-shot, 검증, v1→v2 개선을 담았습니다.</p><p class="mono">docs/system-design.md</p></button><button type="button" class="card card-link" data-doc="doc-rl"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>실행 로그</span></div><p>22턴 대화 원문과 작업 기록입니다.</p><p class="mono">docs/run-log.md</p></button><button type="button" class="card card-link" data-doc="doc-un"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>미해결 기록</span></div><p>프롬프트를 고쳐도 막힌 과업 2건입니다.</p><p class="mono">docs/unresolved.md</p></button><button type="button" class="card card-link" data-doc="doc-in"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>심층 질문 정리</span></div><p>무료 모델, 정책 변경, 문맥 끊김에 대한 생각입니다.</p><p class="mono">docs/interview-notes.md</p></button></div></div>
+  <div class="s-body"><div class="rows"><button type="button" class="card card-link card-row card-row-3" data-doc="doc-mc"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg><span>모델 비교</span></div><p>3종을 같은 기준으로 비교하고 하나를 골랐습니다.</p><p class="mono">docs/model-comparison.md</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row card-row-3" data-doc="doc-sd"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg><span>시스템 설계</span></div><p>페르소나, 프롬프트, Few-shot, 검증, v1→v2 개선을 담았습니다.</p><p class="mono">docs/system-design.md</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row card-row-3" data-doc="doc-rl"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><span>실행 로그</span></div><p>22턴 대화 원문과 작업 기록입니다.</p><p class="mono">docs/run-log.md</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row card-row-3" data-doc="doc-un"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/></svg><span>미해결 기록</span></div><p>프롬프트를 고쳐도 막힌 과업 2건입니다.</p><p class="mono">docs/unresolved.md</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button><button type="button" class="card card-link card-row card-row-3" data-doc="doc-in"><div class="card-h"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg><span>심층 질문 정리</span></div><p>무료 모델, 정책 변경, 문맥 끊김에 대한 생각입니다.</p><p class="mono">docs/interview-notes.md</p><span class="go"><svg class="ic ic-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button></div></div>
 </div>
 </section>
 <section class="slide " id="part1" data-n="3" aria-label="3 / 28" hidden>
@@ -1317,6 +1333,7 @@ AI:
 </section>
 </main>
 <nav class="nav" aria-label="장 이동">
+  <button type="button" id="home" class="home" aria-label="첫 장으로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>HOME</span></button>
   <button type="button" id="prev" aria-label="이전 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
   <span class="cnt" id="cnt"></span>
   <button type="button" id="next" aria-label="다음 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
@@ -2378,7 +2395,7 @@ AI:
   function show(i,push){
     i=Math.max(0,Math.min(total-1,i)); cur=i;
     slides.forEach(function(s,k){s.hidden=k!==i});
-    document.getElementById("prev").disabled=i===0; document.getElementById("next").disabled=i===total-1;
+    document.getElementById("prev").disabled=i===0; document.getElementById("home").disabled=i===0; document.getElementById("next").disabled=i===total-1;
     document.getElementById("cnt").textContent=pad(i+1)+" / "+total;
     if(push!==false){try{history.replaceState(null,"","#"+slides[i].id)}catch(e){}}
     window.scrollTo(0,0);
@@ -2405,6 +2422,7 @@ AI:
   var drawer=document.getElementById("drawer");
   function openDoc(id){drawer.hidden=false; drawer.querySelectorAll(".doc").forEach(function(d){d.hidden=d.id!==id}); drawer.querySelector(".drawer-body").scrollTop=0; document.getElementById("closeDrawer").focus();}
   document.getElementById("prev").onclick=function(){show(cur-1)};
+  document.getElementById("home").onclick=function(){show(0)};
   document.getElementById("next").onclick=function(){show(cur+1)};
   document.addEventListener("keydown",function(e){
     if(!drawer.hidden){if(e.key==="Escape")drawer.hidden=true; return;}
