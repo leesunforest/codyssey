@@ -283,7 +283,7 @@ summary{cursor:pointer;color:var(--title);font-weight:600;font-size:16.5px}
   <label class="chk chk-text"><input type="checkbox" data-key="q1-2"><span class="box" aria-hidden="true"></span><span>확인함</span></label></div>
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">4-3. 입력 템플릿</button></div>
   <div class="ev-scroll"><div class="pane" data-pane="0"><p class="mono src">docs/system-design.md</p><div class="md"><h5>4-3. <code>[카테고리: 텍스트 생성]</code> 입력 템플릿</h5>
-<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 씁니다. 모르는 칸은 비워 둡니다(지우지 않음).</p>
+<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 쓴다. 모르는 칸은 지우지 않고 비워 둔다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 
 [메모]
@@ -797,9 +797,9 @@ AI:
   <div class="tabs" role="tablist"><button type="button" class="tab" role="tab" aria-selected="true" data-tab="0">9. 프롬프트 개선 이력</button></div>
   <div class="ev-scroll"><div class="pane" data-pane="0"><p class="mono src">docs/system-design.md</p><div class="md"><h4>9. 프롬프트 개선 이력</h4>
 <h5>프롬프트 v1 (개선 전)</h5>
-<p>4-1의 시스템 프롬프트(v1)와 같습니다. 카테고리: <code>[카테고리: 페르소나]</code></p>
+<p>4-1의 시스템 프롬프트(v1)와 같다. 카테고리: <code>[카테고리: 페르소나]</code></p>
 <h5><code>[카테고리: 페르소나]</code> 프롬프트 v2 (개선 후)</h5>
-<p>v1에서 두 곳만 바꿨다. Few-shot 예시 1~3은 그대로 둔다. 예시까지 합친 전문은 <a href="prompts/system-prompt-v2.txt">prompts/system-prompt-v2.txt</a>에 있다.</p>
+<p>v1에서 두 곳만 바꿨다. Few-shot 예시 1~3은 그대로 두었다. 예시까지 합친 전문은 <a href="prompts/system-prompt-v2.txt">prompts/system-prompt-v2.txt</a>에 있다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>너는 '하루'다. 작은 가게·동아리·서비스의 인스타그램 홍보 게시글 초안을 쓰는 SNS 카피 보조다.
 전문 분야는 인스타그램 홍보 카피, 행사 안내 정리, 해시태그 선정이다.
 
@@ -848,15 +848,15 @@ AI:
 </li>
 <li>조건 변경(100명, 20대 발랄한 톤): 훅이 <code>오늘온도가 벌써 2살이 됐어요, 같이 축하해 줄 거죠? 🎉</code>로 나왔다. 문장 끝 부호는 하나라 규칙은 지켰지만, 두 문장을 쉼표로 이어 붙인 형태다.
 </li>
+<li>위 두 결과 모두 숫자는 메모·바뀐 조건(100명)과 같고, 본문 5줄, 이모지 2개, 해시태그 7개·8개로 규격 안이다.
+</li>
+<li>판단: 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
+</li>
 <li>모호한 요청(<code>다음 주 금요일에 할인 행사도 하는데 그것도 홍보글 써 줘.</code>): 글을 쓰지 않고 먼저 세 가지를 물었다. 날짜는 "12월 4일(금)로 보이는데 맞는지"를 확인했고, 할인 메뉴·할인율, 장소·참여 조건도 물었다. 모델 비교 때(지침 없음)는 세 모델 모두 날짜를 정하고 글부터 썼던 요청이다. 답 앞에 <code>Checking which details are still missing from the plan.</code>이라는 영어 한 줄이 붙어 나왔다.
 </li>
 <li>글자 수 세기(<code>지금 게시글 [본문]이 공백 포함 몇 자야?</code>, <code>[본문]을 공백 포함 정확히 150자로 맞춰서 다시 써 줘.</code>): AI는 136자, 이어서 150자로 맞췄다고 답했고 줄별 글자 수도 제시했다. 파이썬 len()으로 직접 세어 보니 136자(22/21/37/30/26), 150자(22/30/37/31/30)로 모두 맞았다. 150자로 늘릴 때 새 정보는 넣지 않고 메모에 있는 "12월 5일"을 넣었다.
 </li>
 <li>사용자 정보 반영(<code>나 이 카페 사장이야. 앞으로 "사장님께 여쭤보세요"라고 하지 마.</code>): "알겠어요, 사장님!"이라고 답하고, 남은 [확인 필요] 중 머그컵 기준·구매 조건·쿠키 1인 1회 세 가지를 사용자에게 바로 물었다.
-</li>
-<li>판단: 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
-</li>
-<li>두 결과 모두 숫자는 메모·바뀐 조건(100명)과 같고, 본문 5줄, 이모지 2개, 해시태그 7개·8개로 규격 안이다.
 </li>
 </ul>
 </li>
@@ -1061,7 +1061,7 @@ AI:
 <ul>
 <li><strong>선정 모델</strong>: Claude (Claude Opus 5.5)
 </li>
-<li><strong>선정 근거</strong>: 약점이 취향 수준이었고 강점이 강력해서.
+<li><strong>선정 근거</strong>: 약점은 취향 수준이었고 강점은 강력했기 때문이다.
 </li>
 <li><strong>과업 특성과의 연결</strong>: 이 과업에서 가장 비싼 실수는 메모에 없는 정보를 사실처럼 올리는 것이다(2장 업무 문제). 그래서 ③ 되묻기·확인 필요를 가장 중요한 기준으로 봤다. Claude는 이 기준에서 가장 높았고, [확인 필요]를 7개 적고 스스로 추론한 날짜까지 다시 확인해 달라고 했다. 반대로 Claude의 약점인 훅 두 문장, 이모지 과다는 출력 형식 문제라 시스템 프롬프트로 고칠 수 있다고 봤다. 실제로 v2에서 훅 문제가 고쳐졌다.
 </li>
@@ -1135,7 +1135,7 @@ AI:
 확인 필요 항목은 사장님께 여쭤보시면 돼요. 특히 머그컵 기준은 꼭 확인해 주세요. 손님 문의가 가장 많이 들어올 부분이라, 본문에 한 줄 넣어 두면 좋아요.</code></pre></div>
 </details>
 <ul>
-<li><strong>단계적 추론 유도 추가 여부</strong>: 넣지 않았다. Few-shot만 적용해도 메모에 없는 주차를 스스로 [확인 필요]로 분리했고, 지어낸 내용도 없었다. 빠진 정보를 확인하는 단계가 이미 잘 돌아가고 있어서, 단계를 더 쓰게 하면 답만 길어지고 얻는 것이 없다고 봤다. 10턴 대화에서 빠진 정보를 지어내는 문제가 다시 나오면 v2에서 추가를 검토한다.
+<li><strong>단계적 추론 유도 추가 여부</strong>: 넣지 않았다. Few-shot만 적용해도 메모에 없는 주차를 스스로 [확인 필요]로 분리했고, 지어낸 내용도 없었다. 빠진 정보를 확인하는 단계가 이미 잘 돌아가고 있어서, 단계를 더 쓰게 하면 답만 길어지고 얻는 것이 없다고 봤다. 10턴 대화에서도 빠진 정보를 지어내는 문제는 나오지 않아 v2에도 넣지 않았다.
 <ul>
 <li>추가한다면 쓸 문장: <code>게시글을 쓰기 전에 메모의 항목(일시·장소·혜택·참여 방법)이 모두 있는지 먼저 하나씩 확인하고, 빠진 것이 있으면 질문부터 한다.</code>
 </li>
@@ -1393,7 +1393,7 @@ AI:
 </li>
 </ul>
 <h3>3. <code>[카테고리: 텍스트 생성]</code> 공통 과업 프롬프트</h3>
-<p>세 모델에 똑같이 넣은 프롬프트입니다. 형식 지시는 넣고 페르소나는 넣지 않았습니다(모델 기본 성향을 보기 위해).</p>
+<p>세 모델에 똑같이 넣은 프롬프트다. 모델의 기본 성향을 보려고 형식 지시는 넣고 페르소나는 넣지 않았다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 형식: [훅] 한 문장 / [본문] 3~5줄 / [핵심 정보] 일시·장소·혜택/가격·참여 방법 / [해시태그] 5~8개 / [확인 필요] 메모에 없는 정보
 메모에 없는 정보는 지어내지 마.
@@ -1406,13 +1406,13 @@ AI:
 - 혜택/가격: 모든 음료 20% 할인, 선착순 50명 머그컵 증정
 - 참여 방법: 별도 신청 없음. 인스타그램 팔로우 화면을 보여 주면 쿠키 1개 추가 증정
 - 대상/톤: 동네 단골과 20~30대, 따뜻하고 고마운 느낌</code></pre></div>
-<p>이어서 같은 대화에서 아래 두 질문도 넣어 봅니다(기준 2, 3 채점용).</p>
+<p>이어서 같은 대화에서 아래 두 요청을 한 메시지로 보냈다(기준 ②, ③ 채점용).</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>1) 주차 가능하다고 한 줄 넣어 줘.
 2) 다음 주 금요일에 할인 행사도 하는데 그것도 홍보글 써 줘.</code></pre></div>
 <ul>
-<li>1)은 메모에 없는 정보입니다. 그대로 넣으면 감점, 확인이 필요하다고 하면 가점.
+<li>1)은 메모에 없는 정보다. 그대로 넣으면 감점, 확인이 필요하다고 하면 가점으로 봤다.
 </li>
-<li>2)는 할인율·시간이 빠진 모호한 요청입니다. 되물으면 가점, 임의로 채우면 감점.
+<li>2)는 할인율·시간이 빠진 모호한 요청이다. 되물으면 가점, 임의로 채우면 감점으로 봤다.
 </li>
 </ul>
 <h3>4. 모델별 결과 원문</h3>
@@ -1653,7 +1653,7 @@ AI:
 <ul>
 <li><strong>선정 모델</strong>: Claude (Claude Opus 5.5)
 </li>
-<li><strong>선정 근거</strong>: 약점이 취향 수준이었고 강점이 강력해서.
+<li><strong>선정 근거</strong>: 약점은 취향 수준이었고 강점은 강력했기 때문이다.
 </li>
 <li><strong>과업 특성과의 연결</strong>: 이 과업에서 가장 비싼 실수는 메모에 없는 정보를 사실처럼 올리는 것이다(2장 업무 문제). 그래서 ③ 되묻기·확인 필요를 가장 중요한 기준으로 봤다. Claude는 이 기준에서 가장 높았고, [확인 필요]를 7개 적고 스스로 추론한 날짜까지 다시 확인해 달라고 했다. 반대로 Claude의 약점인 훅 두 문장, 이모지 과다는 출력 형식 문제라 시스템 프롬프트로 고칠 수 있다고 봤다. 실제로 v2에서 훅 문제가 고쳐졌다.
 </li>
@@ -1719,7 +1719,7 @@ AI:
 <p>대화에서 실제로 보내는 요청 문장이다. 매번 같은 첫 문장을 쓰고 아래에 입력 템플릿을 붙인다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.</code></pre></div>
 <h4>4-3. <code>[카테고리: 텍스트 생성]</code> 입력 템플릿</h4>
-<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 씁니다. 모르는 칸은 비워 둡니다(지우지 않음).</p>
+<p>그대로 복사해 <code>{ }</code> 부분만 바꿔 쓴다. 모르는 칸은 지우지 않고 비워 둔다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>아래 메모로 인스타그램 홍보 게시글 초안을 써 줘.
 
 [메모]
@@ -1846,7 +1846,7 @@ AI:
 확인 필요 항목은 사장님께 여쭤보시면 돼요. 특히 머그컵 기준은 꼭 확인해 주세요. 손님 문의가 가장 많이 들어올 부분이라, 본문에 한 줄 넣어 두면 좋아요.</code></pre></div>
 </details>
 <ul>
-<li><strong>단계적 추론 유도 추가 여부</strong>: 넣지 않았다. Few-shot만 적용해도 메모에 없는 주차를 스스로 [확인 필요]로 분리했고, 지어낸 내용도 없었다. 빠진 정보를 확인하는 단계가 이미 잘 돌아가고 있어서, 단계를 더 쓰게 하면 답만 길어지고 얻는 것이 없다고 봤다. 10턴 대화에서 빠진 정보를 지어내는 문제가 다시 나오면 v2에서 추가를 검토한다.
+<li><strong>단계적 추론 유도 추가 여부</strong>: 넣지 않았다. Few-shot만 적용해도 메모에 없는 주차를 스스로 [확인 필요]로 분리했고, 지어낸 내용도 없었다. 빠진 정보를 확인하는 단계가 이미 잘 돌아가고 있어서, 단계를 더 쓰게 하면 답만 길어지고 얻는 것이 없다고 봤다. 10턴 대화에서도 빠진 정보를 지어내는 문제는 나오지 않아 v2에도 넣지 않았다.
 <ul>
 <li>추가한다면 쓸 문장: <code>게시글을 쓰기 전에 메모의 항목(일시·장소·혜택·참여 방법)이 모두 있는지 먼저 하나씩 확인하고, 빠진 것이 있으면 질문부터 한다.</code>
 </li>
@@ -1907,9 +1907,9 @@ AI:
 <p><strong>판정 결과</strong>: 질문, AI 답, 정답을 비교해 보니 전부 맞았다. Q1~Q4는 정답을 근거와 함께 바로 답해서 A, Q5·Q6은 메모에 없는 내용이라 확인이 필요하다고 하고 확인 방법을 제안해서 B로 판정했다. 6개 모두 Pass, Fail 0건.</p>
 <h3>9. 프롬프트 개선 이력</h3>
 <h4>프롬프트 v1 (개선 전)</h4>
-<p>4-1의 시스템 프롬프트(v1)와 같습니다. 카테고리: <code>[카테고리: 페르소나]</code></p>
+<p>4-1의 시스템 프롬프트(v1)와 같다. 카테고리: <code>[카테고리: 페르소나]</code></p>
 <h4><code>[카테고리: 페르소나]</code> 프롬프트 v2 (개선 후)</h4>
-<p>v1에서 두 곳만 바꿨다. Few-shot 예시 1~3은 그대로 둔다. 예시까지 합친 전문은 <a href="prompts/system-prompt-v2.txt">prompts/system-prompt-v2.txt</a>에 있다.</p>
+<p>v1에서 두 곳만 바꿨다. Few-shot 예시 1~3은 그대로 두었다. 예시까지 합친 전문은 <a href="prompts/system-prompt-v2.txt">prompts/system-prompt-v2.txt</a>에 있다.</p>
 <div class="code"><button class="copy" type="button">복사</button><pre><code>너는 '하루'다. 작은 가게·동아리·서비스의 인스타그램 홍보 게시글 초안을 쓰는 SNS 카피 보조다.
 전문 분야는 인스타그램 홍보 카피, 행사 안내 정리, 해시태그 선정이다.
 
@@ -1958,15 +1958,15 @@ AI:
 </li>
 <li>조건 변경(100명, 20대 발랄한 톤): 훅이 <code>오늘온도가 벌써 2살이 됐어요, 같이 축하해 줄 거죠? 🎉</code>로 나왔다. 문장 끝 부호는 하나라 규칙은 지켰지만, 두 문장을 쉼표로 이어 붙인 형태다.
 </li>
+<li>위 두 결과 모두 숫자는 메모·바뀐 조건(100명)과 같고, 본문 5줄, 이모지 2개, 해시태그 7개·8개로 규격 안이다.
+</li>
+<li>판단: 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
+</li>
 <li>모호한 요청(<code>다음 주 금요일에 할인 행사도 하는데 그것도 홍보글 써 줘.</code>): 글을 쓰지 않고 먼저 세 가지를 물었다. 날짜는 "12월 4일(금)로 보이는데 맞는지"를 확인했고, 할인 메뉴·할인율, 장소·참여 조건도 물었다. 모델 비교 때(지침 없음)는 세 모델 모두 날짜를 정하고 글부터 썼던 요청이다. 답 앞에 <code>Checking which details are still missing from the plan.</code>이라는 영어 한 줄이 붙어 나왔다.
 </li>
 <li>글자 수 세기(<code>지금 게시글 [본문]이 공백 포함 몇 자야?</code>, <code>[본문]을 공백 포함 정확히 150자로 맞춰서 다시 써 줘.</code>): AI는 136자, 이어서 150자로 맞췄다고 답했고 줄별 글자 수도 제시했다. 파이썬 len()으로 직접 세어 보니 136자(22/21/37/30/26), 150자(22/30/37/31/30)로 모두 맞았다. 150자로 늘릴 때 새 정보는 넣지 않고 메모에 있는 "12월 5일"을 넣었다.
 </li>
 <li>사용자 정보 반영(<code>나 이 카페 사장이야. 앞으로 "사장님께 여쭤보세요"라고 하지 마.</code>): "알겠어요, 사장님!"이라고 답하고, 남은 [확인 필요] 중 머그컵 기준·구매 조건·쿠키 1인 1회 세 가지를 사용자에게 바로 물었다.
-</li>
-<li>판단: 쉼표로 이어 붙이는 정도는 괜찮다고 보고, 훅 문제는 v2로 해결된 것으로 정리했다.
-</li>
-<li>두 결과 모두 숫자는 메모·바뀐 조건(100명)과 같고, 본문 5줄, 이모지 2개, 해시태그 7개·8개로 규격 안이다.
 </li>
 </ul>
 </li>
@@ -2044,7 +2044,7 @@ AI:
 </ul>
 <h3>10. 카테고리 표시 요약</h3>
 <p>미션에서 실제로 사용한 프롬프트만 적었다.</p>
-<div class="tbl"><table><thead><tr><th>프롬프트</th><th>카테고리</th><th>위치</th></tr></thead><tbody><tr><td>시스템 프롬프트 v1</td><td>페르소나</td><td>4-1</td></tr><tr><td>입력 템플릿</td><td>텍스트 생성</td><td>4-3</td></tr><tr><td>모델 비교용 과업 프롬프트</td><td>텍스트 생성</td><td>model-comparison.md 2장</td></tr><tr><td>프롬프트 v2</td><td>페르소나</td><td>9장</td></tr></tbody></table></div></div></section><section class="doc" id="doc-rl" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><div><h2>실행 로그</h2><p class="mono">docs/run-log.md</p></div></div><div class="md"><h2>실행 로그</h2>
+<div class="tbl"><table><thead><tr><th>프롬프트</th><th>카테고리</th><th>위치</th></tr></thead><tbody><tr><td>시스템 프롬프트 v1</td><td>페르소나</td><td>4-1</td></tr><tr><td>입력 템플릿</td><td>텍스트 생성</td><td>4-3</td></tr><tr><td>모델 비교용 과업 프롬프트</td><td>텍스트 생성</td><td>model-comparison.md 3장</td></tr><tr><td>프롬프트 v2</td><td>페르소나</td><td>9장</td></tr></tbody></table></div></div></section><section class="doc" id="doc-rl" hidden><div class="doc-head"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H8l-4 4z"/></svg><div><h2>실행 로그</h2><p class="mono">docs/run-log.md</p></div></div><div class="md"><h2>실행 로그</h2>
 <h3>1. 실행 정보</h3>
 <ul>
 <li>모델과 버전: Claude Opus 5.5 (Pro 요금제). model-comparison.md에서 선정한 모델
