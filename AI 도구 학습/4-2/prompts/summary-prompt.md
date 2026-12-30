@@ -12,15 +12,15 @@
 
 ## 유저 프롬프트 템플릿
 
-Make Google Gemini AI 모듈의 메시지 칸에 아래처럼 쓰고, 중괄호 자리는 [3] Array aggregator에서 꺼낸 첫 번째 기사의 항목을 클릭해 매핑한다.
+Make Google Gemini AI 모듈의 메시지 칸에 아래처럼 쓰고, 중괄호 자리는 [2] Array aggregator에서 꺼낸 첫 번째 기사의 항목을 클릭해 매핑한다.
 
 ```text
-제목: {첫 번째 기사의 Title}
-본문: {첫 번째 기사의 Description}
+제목: {{2.array[1].title}}
+본문: {{stripHTML(2.array[1].description)}}
 ```
 
 ## 수정 이력
 
 | 버전 | 바꾼 점 | 이유 |
 |---|---|---|
-| v1 | 처음 작성 | |
+| v1 | 처음 작성 | 기사에 없는 내용을 지어내지 않게 하고, 3줄 형식과 머리말 없는 출력을 고정하려고 |
